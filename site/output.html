@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-hf-style="swiss" data-family="swiss" data-medium="page" data-theme="ikb" data-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能大棚监控系统</title>
+<style>/* GZ:TOKENS:START · guizang-design v0.1.0 生成，不要手改；改设计请改 guizang-design 后运行 scripts/sync-skill.mjs */
+:root{
+  --font-display:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --font-sans:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Noto Sans SC',ui-monospace,'SF Mono',Menlo,monospace;
+  --sp-1:2px;
+  --sp-2:4px;
+  --sp-3:8px;
+  --sp-4:12px;
+  --sp-5:16px;
+  --sp-6:24px;
+  --sp-7:32px;
+  --sp-8:40px;
+  --sp-9:48px;
+  --sp-10:64px;
+  --sp-11:80px;
+  --sp-12:96px;
+  --sp-13:160px;
+  --radius-none:0px;
+  --radius-xs:0px;
+  --radius-sm:4px;
+  --radius-md:10px;
+  --radius-pill:999px;
+  --ease-standard:cubic-bezier(.2,0,.38,.9);
+  --ease-expressive:cubic-bezier(.4,.14,.3,1);
+  --ease-entrance:cubic-bezier(0,0,.3,1);
+  --ease-entrance-standard:cubic-bezier(0,0,.38,.9);
+  --ease-editorial:cubic-bezier(.22,1,.36,1);
+  --ease-page:cubic-bezier(.77,0,.175,1);
+  --dur-fast-1:70ms;
+  --dur-fast-2:110ms;
+  --dur-moderate-1:150ms;
+  --dur-moderate-2:240ms;
+  --dur-slow-1:400ms;
+  --dur-slow-2:700ms;
+  --dur-page:900ms;
+  --stagger-tight:70ms;
+  --stagger-base:100ms;
+  --stagger-loose:160ms;
+  --move-sm:8px;
+  --move-md:16px;
+  --move-lg:24px;
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#002FA7;
+  --accent-on:#ffffff;
+  --accent-ink:#002FA7;
+  --accent-bright:#5B7BFF;
+  --accent-deep:#001d6b;
+  --accent-display:#002FA7;
+  --accent-ink-inverse:#96b0ff;
+  --accent-soft:#d5deef;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:0,47,167;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#ffffff;
+  --accent-on-text-rgb:255,255,255;
+  color-scheme:light;
+}
+[data-theme="ikb"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#002FA7;
+  --accent-on:#ffffff;
+  --accent-ink:#002FA7;
+  --accent-bright:#5B7BFF;
+  --accent-deep:#001d6b;
+  --accent-display:#002FA7;
+  --accent-ink-inverse:#96b0ff;
+  --accent-soft:#d5deef;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:0,47,167;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#ffffff;
+  --accent-on-text-rgb:255,255,255;
+  color-scheme:light;
+}
+[data-theme="lemon"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#FFD500;
+  --accent-on:#0a0a0a;
+  --accent-ink:#7a5f00;
+  --accent-bright:#FFE34D;
+  --accent-deep:#5e4900;
+  --accent-display:#7a5f00;
+  --accent-ink-inverse:#FFE34D;
+  --accent-soft:#fbf6e1;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#0a0a0a;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:255,213,0;
+  --accent-on-rgb:10,10,10;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+[data-theme="lemon-green"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#C5E803;
+  --accent-on:#0a0a0a;
+  --accent-ink:#4a6400;
+  --accent-bright:#D4F040;
+  --accent-deep:#3a5000;
+  --accent-display:#4a6400;
+  --accent-ink-inverse:#D4F040;
+  --accent-soft:#f2f8e1;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#0a0a0a;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:197,232,3;
+  --accent-on-rgb:10,10,10;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+[data-theme="safety-orange"]{
+  --paper:#fafaf8;
+  --paper-2:#f0f0ee;
+  --ink:#0a0a0a;
+  --muted:#737373;
+  --grey-1:#f0f0ee;
+  --grey-2:#d4d4d2;
+  --grey-3:#737373;
+  --accent:#FF6B35;
+  --accent-on:#ffffff;
+  --accent-ink:#c2410c;
+  --accent-bright:#FF9A6C;
+  --accent-deep:#9a3409;
+  --accent-display:#FF6B35;
+  --accent-ink-inverse:#FF9A6C;
+  --accent-soft:#fee8de;
+  --text-primary:#0a0a0a;
+  --text-body:#252524;
+  --text-secondary:#525252;
+  --text-helper:#737373;
+  --text-placeholder:#a3a3a3;
+  --text-on-color:#ffffff;
+  --line-strong:#a3a3a3;
+  --line:#d4d4d2;
+  --line-subtle:#e0e0e0;
+  --ink-rgb:10,10,10;
+  --paper-rgb:250,250,248;
+  --accent-rgb:255,107,53;
+  --accent-on-rgb:255,255,255;
+  --accent-on-text:#0a0a0a;
+  --accent-on-text-rgb:10,10,10;
+  color-scheme:light;
+}
+
+:root{
+  --fs-display:3.4rem;
+  --fw-display:200;
+  --lh-display:1.08;
+  --ls-display:-.03em;
+  --ff-display:var(--font-display);
+  --fst-display:normal;
+  --tt-display:none;
+  --fs-heading:1.8rem;
+  --fw-heading:200;
+  --lh-heading:1.2;
+  --ls-heading:-.015em;
+  --ff-heading:var(--font-sans);
+  --fst-heading:normal;
+  --tt-heading:none;
+  --fs-subhead:1.05rem;
+  --fw-subhead:500;
+  --lh-subhead:1.3;
+  --ls-subhead:0;
+  --ff-subhead:var(--font-sans);
+  --fst-subhead:normal;
+  --tt-subhead:none;
+  --fs-lead:1.05rem;
+  --fw-lead:400;
+  --lh-lead:1.6;
+  --ls-lead:0;
+  --ff-lead:var(--font-sans);
+  --fst-lead:normal;
+  --tt-lead:none;
+  --fs-body:1.0625rem;
+  --fw-body:400;
+  --lh-body:1.8;
+  --ls-body:0;
+  --ff-body:var(--font-sans);
+  --fst-body:normal;
+  --tt-body:none;
+  --fs-small:0.92rem;
+  --fw-small:400;
+  --lh-small:1.6;
+  --ls-small:0;
+  --ff-small:var(--font-sans);
+  --fst-small:normal;
+  --tt-small:none;
+  --fs-caption:0.75rem;
+  --fw-caption:400;
+  --lh-caption:1.55;
+  --ls-caption:0;
+  --ff-caption:var(--font-sans);
+  --fst-caption:normal;
+  --tt-caption:none;
+  --fs-label:0.875rem;
+  --fw-label:500;
+  --lh-label:1.3;
+  --ls-label:.14em;
+  --ff-label:var(--font-mono);
+  --fst-label:normal;
+  --tt-label:uppercase;
+  --fs-meta:0.75rem;
+  --fw-meta:500;
+  --lh-meta:1.3;
+  --ls-meta:.14em;
+  --ff-meta:var(--font-mono);
+  --fst-meta:normal;
+  --tt-meta:uppercase;
+  --fs-quote:2rem;
+  --fw-quote:300;
+  --lh-quote:1.45;
+  --ls-quote:-.02em;
+  --ff-quote:var(--font-sans);
+  --fst-quote:normal;
+  --tt-quote:none;
+  --fs-num-xl:3rem;
+  --fw-num-xl:800;
+  --lh-num-xl:0.88;
+  --ls-num-xl:-.04em;
+  --ff-num-xl:var(--font-display);
+  --fst-num-xl:normal;
+  --tt-num-xl:none;
+  --fs-display-zh:3.4rem;
+  --fw-display-zh:200;
+  --lh-display-zh:1.08;
+  --ls-display-zh:-.03em;
+  --ff-display-zh:var(--font-display);
+  --fst-display-zh:normal;
+  --tt-display-zh:none;
+  --fs-title:3.4rem;
+  --fw-title:200;
+  --lh-title:1.08;
+  --ls-title:-.03em;
+  --ff-title:var(--font-display);
+  --fst-title:normal;
+  --tt-title:none;
+  --fs-title-zh:3.4rem;
+  --fw-title-zh:200;
+  --lh-title-zh:1.08;
+  --ls-title-zh:-.03em;
+  --ff-title-zh:var(--font-display);
+  --fst-title-zh:normal;
+  --tt-title-zh:none;
+  --fs-num-l:3rem;
+  --fw-num-l:800;
+  --lh-num-l:0.88;
+  --ls-num-l:-.04em;
+  --ff-num-l:var(--font-display);
+  --fst-num-l:normal;
+  --tt-num-l:none;
+  --fs-num-m:3rem;
+  --fw-num-m:800;
+  --lh-num-m:0.88;
+  --ls-num-m:-.04em;
+  --ff-num-m:var(--font-display);
+  --fst-num-m:normal;
+  --tt-num-m:none;
+  --canvas-container:1200px;
+  --canvas-margin:80px;
+  --canvas-gutter:20px;
+  --canvas-measure:calc(32 * 1.0625rem);
+  --canvas-wide:800px;
+  --canvas-rail:200px;
+  --canvas-rail-gap:40px;
+}
+.gz-t-display{font-family:var(--ff-display);font-size:var(--fs-display);font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);font-style:var(--fst-display);text-transform:var(--tt-display)}
+.gz-t-heading{font-family:var(--ff-heading);font-size:var(--fs-heading);font-weight:var(--fw-heading);line-height:var(--lh-heading);letter-spacing:var(--ls-heading);font-style:var(--fst-heading);text-transform:var(--tt-heading)}
+.gz-t-subhead{font-family:var(--ff-subhead);font-size:var(--fs-subhead);font-weight:var(--fw-subhead);line-height:var(--lh-subhead);letter-spacing:var(--ls-subhead);font-style:var(--fst-subhead);text-transform:var(--tt-subhead)}
+.gz-t-lead{font-family:var(--ff-lead);font-size:var(--fs-lead);font-weight:var(--fw-lead);line-height:var(--lh-lead);letter-spacing:var(--ls-lead);font-style:var(--fst-lead);text-transform:var(--tt-lead)}
+.gz-t-body{font-family:var(--ff-body);font-size:var(--fs-body);font-weight:var(--fw-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);font-style:var(--fst-body);text-transform:var(--tt-body)}
+.gz-t-small{font-family:var(--ff-small);font-size:var(--fs-small);font-weight:var(--fw-small);line-height:var(--lh-small);letter-spacing:var(--ls-small);font-style:var(--fst-small);text-transform:var(--tt-small)}
+.gz-t-caption{font-family:var(--ff-caption);font-size:var(--fs-caption);font-weight:var(--fw-caption);line-height:var(--lh-caption);letter-spacing:var(--ls-caption);font-style:var(--fst-caption);text-transform:var(--tt-caption)}
+.gz-t-label{font-family:var(--ff-label);font-size:var(--fs-label);font-weight:var(--fw-label);line-height:var(--lh-label);letter-spacing:var(--ls-label);font-style:var(--fst-label);text-transform:var(--tt-label)}
+.gz-t-meta{font-family:var(--ff-meta);font-size:var(--fs-meta);font-weight:var(--fw-meta);line-height:var(--lh-meta);letter-spacing:var(--ls-meta);font-style:var(--fst-meta);text-transform:var(--tt-meta)}
+.gz-t-quote{font-family:var(--ff-quote);font-size:var(--fs-quote);font-weight:var(--fw-quote);line-height:var(--lh-quote);letter-spacing:var(--ls-quote);font-style:var(--fst-quote);text-transform:var(--tt-quote)}
+.gz-t-num-xl{font-family:var(--ff-num-xl);font-size:var(--fs-num-xl);font-weight:var(--fw-num-xl);line-height:var(--lh-num-xl);letter-spacing:var(--ls-num-xl);font-style:var(--fst-num-xl);text-transform:var(--tt-num-xl)}
+.gz-t-display-zh{font-family:var(--ff-display-zh);font-size:var(--fs-display-zh);font-weight:var(--fw-display-zh);line-height:var(--lh-display-zh);letter-spacing:var(--ls-display-zh);font-style:var(--fst-display-zh);text-transform:var(--tt-display-zh)}
+.gz-t-title{font-family:var(--ff-title);font-size:var(--fs-title);font-weight:var(--fw-title);line-height:var(--lh-title);letter-spacing:var(--ls-title);font-style:var(--fst-title);text-transform:var(--tt-title)}
+.gz-t-title-zh{font-family:var(--ff-title-zh);font-size:var(--fs-title-zh);font-weight:var(--fw-title-zh);line-height:var(--lh-title-zh);letter-spacing:var(--ls-title-zh);font-style:var(--fst-title-zh);text-transform:var(--tt-title-zh)}
+.gz-t-num-l{font-family:var(--ff-num-l);font-size:var(--fs-num-l);font-weight:var(--fw-num-l);line-height:var(--lh-num-l);letter-spacing:var(--ls-num-l);font-style:var(--fst-num-l);text-transform:var(--tt-num-l)}
+.gz-t-num-m{font-family:var(--ff-num-m);font-size:var(--fs-num-m);font-weight:var(--fw-num-m);line-height:var(--lh-num-m);letter-spacing:var(--ls-num-m);font-style:var(--fst-num-m);text-transform:var(--tt-num-m)}
+
+:lang(zh){line-break:strict;text-spacing-trim:normal;text-autospace:normal;overflow-wrap:break-word}
+:lang(zh) .gz-prose em:not(:lang(en)){font-style:normal;text-emphasis:filled dot;text-emphasis-position:under right}
+.gz-tnum{font-variant-numeric:tabular-nums}
+
+/* 歸藏设计系统 · 共享组件
+ *
+ * 一份结构，三种介质：根节点 <html data-family="magazine|swiss" data-medium="slide|card|page">。
+ * 这里只管布局、颜色和间距；字号、字重、行高一律由 gz-t-<角色> 类提供，
+ * 所以同一个组件放进 PPT、卡片、网页会自动换成各自的字号。
+ * 颜色只用语义 token（--text-* / --line-* / --accent*），换主题不需要改组件。
+ */
+
+/* ---------- 家族差异 ---------- */
+/* 单张卡片 / 单页换主题（[data-theme]）或反色（[data-surface]）时，线条变量要在那一层重新计算，否则沿用根节点的颜色 */
+[data-family="magazine"], [data-family="magazine"] [data-theme], [data-family="magazine"] [data-surface] { --img-pos: center top; --rule: 1px solid var(--line-strong); --rule-strong: 1px solid var(--line-strong) }
+[data-family="swiss"], [data-family="swiss"] [data-theme], [data-family="swiss"] [data-surface] { --img-pos: center center; --rule: 1px solid var(--line); --rule-strong: 2px solid var(--ink) }
+
+/* ---------- 表面：反色块里文字角色跟着换 ---------- */
+[data-surface="ink"] {
+  background: var(--ink); color: var(--paper);
+  --text-primary: var(--paper); --text-body: rgba(var(--paper-rgb), .86); --text-secondary: rgba(var(--paper-rgb), .72);
+  --text-helper: rgba(var(--paper-rgb), .62); --line: rgba(var(--paper-rgb), .22); --line-strong: rgba(var(--paper-rgb), .45);
+  --accent-ink: var(--accent-ink-inverse); --accent-display: var(--accent-ink-inverse); --rule-strong: 2px solid var(--paper);
+}
+[data-family="magazine"] [data-surface="ink"], [data-family="magazine"][data-surface="ink"] { --rule-strong: 1px solid rgba(var(--paper-rgb), .45) }
+[data-surface="accent"] {
+  background: var(--accent); color: var(--accent-on);
+  --text-primary: var(--accent-on); --text-body: rgba(var(--accent-on-rgb), .88); --text-secondary: rgba(var(--accent-on-rgb), .78);
+  --text-helper: rgba(var(--accent-on-rgb), .7); --line: rgba(var(--accent-on-rgb), .3); --line-strong: rgba(var(--accent-on-rgb), .55);
+  --accent-ink: var(--accent-on); --accent-display: var(--accent-on); --rule-strong: 2px solid var(--accent-on);
+}
+[data-surface="paper-2"] { background: var(--paper-2) }
+
+/* 强调色文字：小字用 accent-ink，大字 / 大数字用 accent-display（浅色强调色在纸上会自动加深；反色块里自动切换） */
+.gz-c-accent { color: var(--accent-ink) }
+.gz-c-accent-display { color: var(--accent-display) }
+
+/* ---------- 页眉页脚 chrome ---------- */
+.gz-chrome { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-6); color: var(--text-helper); border-top: var(--rule); padding-top: var(--sp-4) }
+.gz-chrome[data-pos="top"] { border-top: 0; border-bottom: var(--rule); padding: 0 0 var(--sp-4) }
+.gz-chrome__group { display: flex; gap: var(--sp-5); min-width: 0 }
+.gz-chrome__accent { color: var(--accent-ink) }
+
+/* ---------- 封面 cover ---------- */
+.gz-cover { display: flex; flex-direction: column; gap: var(--sp-6); color: var(--text-primary) }
+.gz-cover__kicker { color: var(--text-helper) }
+[data-family="swiss"] .gz-cover__kicker { color: var(--accent-ink) }
+.gz-cover__body { width: 100%; container-type: inline-size }
+/* 标题按最长一行的字数自动收字号：--chars 由 components/render.mjs 算好写进 style；手写时填最长一行的字数（中文 1、西文约 0.56）。上限仍是 token 定的展示字号 */
+.gz-cover__title { margin: 0; font-size: min(var(--fs-display-zh), calc(100cqi / var(--chars, 1) * .94)) }
+.gz-cover__rule { width: 96px; height: 0; border-top: 2px solid var(--accent) }
+[data-family="swiss"] .gz-cover__rule { border-top-width: 3px }
+.gz-cover__sub { margin: 0; color: var(--text-body); max-width: 32em }
+.gz-cover__meta { margin-top: auto }
+/* 幻灯片、卡片：封面撑满画布，标题压在下半部 */
+[data-medium="slide"] .gz-cover, [data-medium="card"] .gz-cover { height: 100% }
+[data-medium="slide"] .gz-cover__body, [data-medium="card"] .gz-cover__body { margin-top: auto; display: flex; flex-direction: column; gap: var(--sp-7) }
+[data-medium="slide"] .gz-cover__meta, [data-medium="card"] .gz-cover__meta { margin-top: var(--sp-10) }
+/* 网页：杂志风居中，瑞士风左对齐 */
+[data-medium="page"] .gz-cover { padding: var(--sp-11) 0 var(--sp-9); border-bottom: var(--rule) }
+[data-medium="page"] .gz-cover__body { display: flex; flex-direction: column; gap: var(--sp-6) }
+[data-medium="page"][data-family="magazine"] .gz-cover { align-items: center; text-align: center }
+[data-medium="page"][data-family="magazine"] .gz-cover__body { align-items: center }
+[data-medium="page"] .gz-cover__meta { margin-top: var(--sp-6); border-top: 0; padding-top: 0; justify-content: center }
+[data-medium="page"][data-family="swiss"] .gz-cover__meta { justify-content: flex-start }
+
+/* ---------- 大数字 stat ---------- */
+.gz-stats { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-9) var(--sp-7) }
+.gz-stats[data-count="1"] { --cols: 1 } .gz-stats[data-count="2"] { --cols: 2 } .gz-stats[data-count="4"] { --cols: 4 }
+[data-medium="card"] .gz-stats { --cols: 2 }
+[data-medium="card"] .gz-stats[data-count="1"], [data-medium="card"] .gz-stats[data-count="3"] { --cols: 1 }
+.gz-stat { display: flex; flex-direction: column; gap: var(--sp-4); border-top: var(--rule-strong); padding-top: var(--sp-5); min-width: 0 }
+.gz-stat__label { color: var(--text-helper) }
+.gz-stat__value { display: flex; align-items: baseline; gap: .06em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap }
+.gz-stat__unit { font-size: .4em; font-weight: 500; letter-spacing: 0; color: var(--text-secondary) }
+.gz-stat.is-accent .gz-stat__num { color: var(--accent-ink) }
+.gz-stat__note { margin: 0; color: var(--text-secondary); max-width: 24em }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: var(--sp-7) }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat__label { grid-column: 1 / -1 }
+[data-medium="card"] .gz-stats[data-count="3"] .gz-stat__note { padding-bottom: .6em }
+
+/* ---------- 引言 quote ---------- */
+.gz-quote { margin: 0; display: flex; flex-direction: column; gap: var(--sp-7) }
+.gz-quote__text { margin: 0; color: var(--text-primary); text-wrap: balance }
+.gz-quote__text p { margin: 0; text-wrap: balance }
+[data-family="magazine"] .gz-quote__text::before { content: "\201C"; display: block; font-family: var(--font-display); font-style: normal; color: var(--accent); font-size: 1.8em; line-height: 1; height: .55em }
+[data-family="swiss"] .gz-quote { border-top: var(--rule-strong); padding-top: var(--sp-7) }
+.gz-quote__source { color: var(--text-helper) }
+[data-medium="page"][data-family="magazine"] .gz-quote { align-items: center; text-align: center; padding: var(--sp-9) 0 }
+
+/* ---------- 流程 process：幻灯片 / 网页横排，卡片竖排 ---------- */
+.gz-process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--sp-7) }
+.gz-process__step { display: flex; flex-direction: column; gap: var(--sp-4); border-top: var(--rule-strong); padding-top: var(--sp-5); min-width: 0 }
+.gz-process__nb { color: var(--accent-ink) }
+.gz-process__title { margin: 0 }
+.gz-process__desc { margin: 0; color: var(--text-secondary) }
+[data-medium="card"] .gz-process { grid-template-columns: 1fr; gap: 0; border-bottom: var(--rule) }
+[data-medium="card"] .gz-process__step { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-6); row-gap: var(--sp-3); padding: var(--sp-7) 0 }
+[data-medium="card"] .gz-process__step + .gz-process__step { border-top: var(--rule) }
+[data-medium="card"] .gz-process__nb { grid-row: span 2 }
+[data-medium="page"] .gz-process { --n: 2; row-gap: var(--sp-8) }
+
+/* ---------- 对比 compare：左右分栏，卡片上下叠 ---------- */
+.gz-compare { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 0 var(--sp-9) }
+.gz-compare__rule { background: var(--line-strong) }
+.gz-compare__side { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0 }
+.gz-compare__tag { color: var(--text-helper) }
+.gz-compare__side[data-side="after"] .gz-compare__tag { color: var(--accent-ink) }
+.gz-compare__title { margin: 0 }
+.gz-compare__side[data-side="before"] .gz-compare__title { color: var(--text-secondary) }
+.gz-compare__desc { margin: 0; color: var(--text-secondary) }
+.gz-compare__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sp-3); color: var(--text-body) }
+.gz-compare__list li { padding-left: 1.2em; position: relative }
+.gz-compare__list li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5em; border-top: 1px solid currentColor }
+[data-family="swiss"] .gz-compare__side[data-side="after"][data-surface] { padding: var(--sp-8) }
+[data-medium="card"] .gz-compare { grid-template-columns: 1fr; gap: var(--sp-8) 0 }
+[data-medium="card"] .gz-compare__rule { height: 1px }
+
+/* ---------- 图框 figure：照片 cover 裁切，截图 contain 放在底台上 ---------- */
+.gz-figure { margin: 0; display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0 }
+.gz-figure__well { position: relative; aspect-ratio: var(--ratio, 16 / 10); overflow: hidden; background: var(--paper-2) }
+.gz-figure__well > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos) }
+.gz-figure[data-ratio="16x9"] { --ratio: 16 / 9 } .gz-figure[data-ratio="16x10"] { --ratio: 16 / 10 } .gz-figure[data-ratio="4x3"] { --ratio: 4 / 3 }
+.gz-figure[data-ratio="3x2"] { --ratio: 3 / 2 } .gz-figure[data-ratio="1x1"] { --ratio: 1 } .gz-figure[data-ratio="3x4"] { --ratio: 3 / 4 } .gz-figure[data-ratio="21x9"] { --ratio: 21 / 9 }
+.gz-figure[data-kind="screenshot"] .gz-figure__well { display: flex; align-items: center; justify-content: center; padding: var(--inset, var(--sp-8)) }
+.gz-figure[data-kind="screenshot"] .gz-figure__well > img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-sm); box-shadow: 0 0 0 1px var(--line) }
+[data-family="magazine"] .gz-figure[data-kind="screenshot"] .gz-figure__well > img { box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgba(var(--ink-rgb), .45) }
+[data-family="swiss"] .gz-figure[data-kind="screenshot"] .gz-figure__well { background: var(--grey-1); border-top: 3px solid var(--accent) }
+[data-family="swiss"] .gz-figure[data-kind="screenshot"] .gz-figure__well > img { border-radius: 0 }
+.gz-figure__cap { color: var(--text-helper); display: flex; gap: var(--sp-4) }
+.gz-figure__idx { color: var(--accent-ink); flex: none }
+
+/* ---------- 图片网格 gallery ---------- */
+.gz-gallery { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--sp-7) var(--sp-6) }
+[data-medium="card"] .gz-gallery { --cols: 2 }
+[data-medium="card"] .gz-gallery[data-count="3"] > :first-child { grid-column: 1 / -1; --ratio: 16 / 9 }
+
+/* ---------- 条目清单 ledger ---------- */
+.gz-ledger { list-style: none; margin: 0; padding: 0; border-top: var(--rule-strong) }
+.gz-ledger__row { display: grid; grid-template-columns: var(--nb-w, 3.2em) minmax(0, 1fr) auto; column-gap: var(--sp-6); align-items: baseline; padding: var(--sp-6) 0; border-bottom: var(--rule) }
+.gz-ledger__nb { color: var(--accent-ink) }
+.gz-ledger__title { margin: 0 }
+.gz-ledger__note { margin: var(--sp-2) 0 0; color: var(--text-secondary) }
+.gz-ledger__value { color: var(--text-helper); text-align: right; white-space: nowrap }
+[data-medium="card"] .gz-ledger__row { --nb-w: 72px; padding: var(--sp-7) 0 }
+
+/* 歸藏设计系统 · 纹理与特效图层（纯 CSS，颜色全部来自 token）
+ * 来源：PPT 瑞士风 .dots / .dot-mat / .ring-mat / .cross-mat / .hatch，卡片杂志风 .grain / .paper-wash。
+ */
+
+/* 特效画布：铺满父容器、在内容下面、不挡点击。父容器需要 position: relative */
+.gz-effect { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0 }
+.gz-layer-content { position: relative; z-index: 1 }
+
+/* 点阵：前景色画点，跟随所在表面的文字色 */
+.gz-dots      { background-image: radial-gradient(currentColor 1px, transparent 1.2px); background-size: 12px 12px; opacity: .18 }
+.gz-dots-fine { background-image: radial-gradient(currentColor .8px, transparent 1px); background-size: 8px 8px; opacity: .14 }
+.gz-dots-bold { background-image: radial-gradient(currentColor 1.4px, transparent 1.6px); background-size: 18px 18px; opacity: .22 }
+
+.gz-dot-mat         { --mat: 14px; background-image: radial-gradient(currentColor 1.4px, transparent 1.6px); background-size: var(--mat) var(--mat); opacity: .5 }
+.gz-dot-mat.is-lg   { --mat: 22px } .gz-dot-mat.is-xl { --mat: 34px }
+.gz-dot-mat.is-dense{ --mat: 9px; opacity: .62 }
+.gz-ring-mat        { --mat: 18px; background-image: radial-gradient(circle, transparent 2px, currentColor 2px, currentColor 2.7px, transparent 2.9px); background-size: var(--mat) var(--mat); opacity: .55 }
+.gz-ring-mat.is-lg  { --mat: 28px }
+.gz-cross-mat       { --mat: 22px; background: currentColor; opacity: .42;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M8 8l6 6M14 8l-6 6' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / var(--mat) var(--mat);
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M8 8l6 6M14 8l-6 6' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / var(--mat) var(--mat) }
+.gz-cross-mat.is-lg { --mat: 32px }
+.gz-hatch           { background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 8px); opacity: .55 }
+
+/* 纸张颗粒与墨色晕染：杂志风卡片的「氛围层」，叠在特效画布上、内容下 */
+.gz-grain      { position: absolute; inset: 0; pointer-events: none; z-index: 0; mix-blend-mode: multiply; opacity: .35;
+                 background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px); background-size: 3px 3px }
+[data-scheme="dark"] .gz-grain, .gz-grain.is-dark { mix-blend-mode: screen; opacity: .26; background-image: radial-gradient(rgba(255,244,214,.10) 1px, transparent 1px) }
+.gz-paper-wash { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+                 background: linear-gradient(180deg, rgba(var(--ink-rgb), .02), rgba(var(--ink-rgb), .05) 60%, rgba(var(--ink-rgb), .08)) }
+.gz-ink-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+                 background: radial-gradient(circle at 18% 12%, rgba(var(--ink-rgb), .10), transparent 34%), radial-gradient(circle at 82% 80%, rgba(var(--accent-rgb), .10), transparent 38%) }
+
+/* PPT 杂志风：WebGL 背景上的纸 / 墨蒙版，保证文字可读（原 .slide.light/.dark::before） */
+.gz-veil       { position: absolute; inset: 0; pointer-events: none; z-index: 0; backdrop-filter: blur(3px); background: rgba(var(--paper-rgb), .78) }
+.gz-veil.is-ink{ background: rgba(var(--ink-rgb), .78) }
+.gz-veil.is-hero { backdrop-filter: none; background: rgba(var(--paper-rgb), .16) }
+.gz-veil.is-hero.is-ink { background: rgba(var(--ink-rgb), .12) }
+
+@media (prefers-reduced-motion: reduce) { .gz-effect { animation: none } }
+
+/* GZ:TOKENS:END */
+</style>
+<style>  /* ══════════════════════════════════════
+     ROOT VARIABLES
+     ══════════════════════════════════════ */
+  /* Colours, fonts, type roles and the --sp-* spacing scale come from the design system
+     (assets/gz-swiss.css, inlined before this file; theme = <html data-theme>).
+     Paper and greys stay the same in every theme; only the accent changes.
+     The names below are this stylesheet's own vocabulary, mapped onto its roles. */
+  :root {
+    --fg: var(--text-primary);
+    --fg-secondary: var(--text-secondary);
+    --fg-tertiary: var(--text-helper);
+    --fg-placeholder: var(--text-placeholder);
+    --bg: var(--paper);
+    --bg-card: var(--grey-1);
+    --hl-bg: var(--accent); --hl-fg: var(--accent-on-text); --hl-label: rgba(var(--accent-on-text-rgb), .6);
+    --hc-mute: rgba(var(--ink-rgb), .2);
+    --num-grey: rgba(var(--ink-rgb), .2);
+    --measure: 1200px;
+    --gutter: 20px;
+    --columns: 12;
+    --margin: 80px;
+    /* CJK body text (references/design-rules.md §中文排版) */
+    --text-size: var(--fs-body);
+    --text-leading: var(--lh-body);
+    --para-gap: 1em;            /* 段间距：不缩进，靠段距分段 */
+    /* Grid: one centred reading column; the rail hangs to its left */
+    --col: calc(32 * 1.0625rem);
+    --media: 800px;             /* wide media/table/chart width, same centre line */
+    --rail: 200px; --rail-gap: 40px;
+  }
+
+  /* ══════════════════════════════════════
+     BASE
+     ══════════════════════════════════════ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { font-family: var(--font-sans); color: var(--fg); background: var(--bg); line-height: 1.6; }
+  ::selection { background: var(--hl-bg); color: var(--hl-fg); }
+
+  /* ══════════════════════════════════════
+     CJK TYPOGRAPHY — 中文排版规则
+     Rules + sources: references/design-rules.md §中文排版,
+     references/cjk-typography-research.md.
+     ══════════════════════════════════════ */
+  :lang(zh) body {
+    letter-spacing: 0;              /* 汉字默认密排，不额外加字距 */
+    line-break: strict;             /* 避头尾：句读、闭括号等不出现在行首 */
+    word-break: normal;
+    overflow-wrap: break-word;      /* 长 URL / 长英文词允许断开，避免撑破版心 */
+    text-spacing-trim: normal;      /* 相邻标点挤压（Chrome 123+，需字体带 chws/halt） */
+    hanging-punctuation: allow-end; /* 行尾点号悬挂（目前仅 Safari） */
+    font-kerning: normal;
+  }
+  :lang(zh) .section > p,
+  :lang(zh) .section li {
+    font-size: var(--text-size);
+    line-height: var(--text-leading);
+    font-weight: 400;
+  }
+  :lang(zh) .section > p {
+    margin-bottom: var(--para-gap);
+    text-align: justify;            /* clreq §6.2：中文正文原则上两端对齐 */
+    text-justify: inter-character;
+  }
+  :lang(zh) .section li { margin-bottom: 0.35em; }
+  :lang(zh) .section li > p { margin-bottom: 0.35em; text-align: start; }
+  /* 汉字没有真正的斜体：*强调* 用着重号（clreq §5.3.1：横排置于字下） */
+  :lang(zh) em {
+    font-style: normal;
+    -webkit-text-emphasis: filled dot; text-emphasis: filled dot;
+    -webkit-text-emphasis-position: under right; text-emphasis-position: under right;
+  }
+  :lang(zh) em:lang(en), :lang(zh) code em { font-style: italic; text-emphasis: none; -webkit-text-emphasis: none; }
+  /* 中西文间距：render.mjs 插入 .hf-sp；支持 text-autospace 的浏览器用原生间距 */
+  .hf-sp { white-space: normal; }
+  @supports (text-autospace: normal) {
+    :lang(zh) body { text-autospace: normal; }
+    .hf-sp { display: none; }
+  }
+  /* 标题：中文不加负字距，避免笔画粘连；行高收紧 */
+  :lang(zh) h1, :lang(zh) h2, :lang(zh) h3 { letter-spacing: 0; line-break: strict; }
+  :lang(zh) h2, :lang(zh) h3 { line-height: 1.4; }
+
+  /* ══════════════════════════════════════
+     LAYOUT
+     ══════════════════════════════════════ */
+  .container {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--margin);
+  }
+
+  /* Section grid: centred reading column (--col) with equal side tracks.
+     Body blocks sit in the column; media / tables / charts break out to
+     --media on the same centre line; accent blocks span the full width. */
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0, var(--col)) minmax(0,1fr);
+    padding: 28px 0 var(--sp-7);
+    margin-top: 56px;
+    border-top: 2px solid var(--fg);
+  }
+  .section > * { grid-column: 2 / 3; }
+  .section > .figure-card, .section > .img-row, .section > .img-strip-wrap,
+  .section > .table-wrap, .section > .hchart, .section > .gallery-grid {
+    grid-column: 1 / 4; justify-self: center; width: 100%; max-width: var(--media);
+  }
+  .section > .pullquote, .section > .highlight-card { grid-column: 1 / 4; }
+
+  /* ══════════════════════════════════════
+     CHROME — doc bar, tags left / meta right
+     ══════════════════════════════════════ */
+  .doc-chrome {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "bar bar" "tags meta";
+    gap: 22px var(--gutter);
+    align-items: center;
+    padding: 56px 0 14px;
+  }
+
+  .doc-chrome-bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label); font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fg-tertiary);
+    background: var(--bg-card);
+    padding: var(--sp-5) var(--sp-6) 18px;
+    margin-bottom: var(--sp-5);
+  }
+  .doc-chrome > .doc-chrome-bar { grid-area: bar; }
+
+  .doc-chrome-bar .chrome-l, .doc-chrome-bar .chrome-r {
+    display: flex; gap: 1.8em; align-items: center;
+  }
+  .doc-chrome-bar .chrome-sep { width: 32px; height: 1px; background: currentColor; opacity: 0.3; }
+  .doc-chrome-bar .chrome-accent { color: var(--accent-ink, var(--accent)); font-weight: 600; }
+
+  .doc-chrome-rule { display: none; }
+
+  .doc-chrome-meta {
+    display: flex; gap: 2.4em; flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--fg-tertiary);
+  }
+  .doc-chrome > .doc-chrome-meta { grid-area: meta; justify-self: end; text-align: right; }
+  .doc-chrome-meta .cm-item { display: flex; gap: 0.5em; align-items: baseline; }
+  .doc-chrome-meta .cm-key { opacity: 0.5; }
+  .doc-chrome-meta .cm-val { color: var(--fg-secondary); font-weight: 500; }
+  .doc-chrome-meta .cm-dot { width: 2px; height: 2px; background: var(--fg-tertiary); border-radius: 50%; opacity: 0.4; align-self: center; }
+
+  .doc-chrome-tags {
+    display: flex; gap: var(--sp-3); flex-wrap: wrap;
+  }
+  .doc-chrome > .doc-chrome-tags { grid-area: tags; justify-self: start; }
+  .doc-chrome-tags .chrome-tag {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 14px;
+    background: var(--fg); color: var(--bg);
+  }
+
+  /* ══════════════════════════════════════
+     HERO — full-bleed image card with text overlay
+     ══════════════════════════════════════ */
+  .hero-cover {
+    position: relative;
+    margin: 8px 0 var(--sp-10);
+    overflow: hidden;
+    background: var(--fg);
+  }
+
+  /* Grid dot pattern over the image */
+  .hero-cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 1;
+  }
+
+  .hero-cover .hero-bg {
+    width: 100%; height: 480px;
+    object-fit: cover; object-position: center 40%;
+    display: block;
+    opacity: 0.25;
+    mix-blend-mode: luminosity;
+  }
+
+  .hero-cover .hero-overlay {
+    position: absolute;
+    inset: 0; z-index: 2;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--sp-9);
+    color: var(--bg);
+  }
+
+  .hero-cover .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-ink-inverse);
+    margin-bottom: var(--sp-6);
+  }
+
+  .hero-cover h1 {
+    font-family: var(--font-sans);
+    font-size: var(--fs-display); font-weight: 200;
+    line-height: 1.08; letter-spacing: -0.03em;
+    color: var(--bg);
+    margin-bottom: var(--sp-6);
+    max-width: 960px;
+  }
+  :lang(zh) .hero-cover h1 { line-height: 1.2; letter-spacing: 0; }
+
+  .hero-cover .hero-subtitle {
+    font-size: var(--fs-lead); font-weight: 400;
+    color: rgba(var(--paper-rgb), .55);
+    line-height: 1.6;
+    max-width: 820px;
+    opacity: 0.86;
+  }
+
+  /* ══════════════════════════════════════
+     SECTION HEADER — number hangs in the rail left of the column
+     ══════════════════════════════════════ */
+  .section-header {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  /* bare number (section without a title) */
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 56px; font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--bg-card);
+    line-height: 0.85;
+    flex-shrink: 0;
+  }
+  /* The number sits in the rail, vertically centred on the title's first line
+     (box = one title line; the small lift puts the digits' ink centre on the CJK glyph centre) */
+  .section-header .section-number {
+    position: absolute; right: calc(100% + var(--rail-gap)); top: 0;
+    height: calc(var(--fs-heading) * 1.2);
+    display: flex; align-items: center;
+    width: var(--rail);
+    font-size: 44px; font-weight: 300; line-height: 1;
+    color: var(--num-grey);
+    transform: translateY(-0.035em);   /* measured: digits sit ~1.5px low at 44px */
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+    font-size: var(--fs-heading); font-weight: 200;
+    line-height: 1.18; letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .section-header h2 { line-height: 1.2; }   /* after :lang(zh) h2 — wins in zh too */
+
+  h3 {
+    font-family: var(--font-sans);
+    font-size: var(--fs-subhead); font-weight: 500;
+    line-height: 1.3; margin-top: var(--sp-9); margin-bottom: var(--sp-5);
+    border-top: 1px solid var(--fg); padding-top: 10px;
+  }
+
+  /* ══════════════════════════════════════
+     PROSE
+     ══════════════════════════════════════ */
+  p { margin-bottom: var(--sp-5); font-size: 1rem; line-height: 1.65; }
+  .section > p, .section li { line-height: 1.8; text-align: justify; }
+  .section p, .section li, .section td, blockquote p { font-weight: 400; }
+  .section p, .section li { overflow-wrap: break-word; }
+  /* 英文段落仍两端对齐，但开启连字符断词，减少长单词造成的大空隙 */
+  .section > p:lang(en) { hyphens: auto; -webkit-hyphens: auto; }
+  /* 链接/长串不两端对齐：含链接的段落、中文列表项、来源/参考节起始对齐；
+     长 URL / 代码可任意断行，避免 justify 把冒号前的字拉开。After the CJK rules. */
+  :lang(zh) .section li,
+  .section > p:has(a.url, a[href^="http"], code),
+  .section.refs p, .section.refs li { text-align: start; text-justify: auto; }
+  .section a.url { overflow-wrap: anywhere; word-break: break-word; }
+  .section code { overflow-wrap: anywhere; word-break: break-all; }
+
+  strong { font-weight: 600; }
+  code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-card); padding: 2px 5px; }
+  a { color: var(--accent-ink, var(--accent)); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .dash { white-space: nowrap; letter-spacing: 0; }
+  .dash-em { color: var(--fg); font-weight: 500; }
+
+  /* Thematic break (---): spacing, not a line */
+  .divider { border: none; height: 0; margin: var(--sp-8, 32px) 0; }
+
+  /* ══════════════════════════════════════
+     LISTS
+     ══════════════════════════════════════ */
+  ul, ol { margin: var(--sp-5) 0 var(--sp-7); padding-left: var(--sp-6); }
+  li { font-size: 1rem; line-height: 1.65; margin-bottom: var(--sp-3); }
+  li::marker { color: var(--accent-ink, var(--accent)); }
+
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 28px; position: relative; }
+  .checklist li::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 14px; height: 14px; background: var(--accent); opacity: 0.15;
+  }
+  .checklist li::after {
+    content: ''; position: absolute; left: 3px; top: 10px;
+    width: 8px; height: 4px;
+    border-left: 2px solid var(--accent-ink); border-bottom: 2px solid var(--accent-ink);
+    transform: rotate(-45deg);
+  }
+
+  /* Footnote section: .section.section-footnote matches :lang(zh) .section li and comes later */
+  .section.section-footnote li {
+    font-size: 0.8rem;
+    margin-bottom: var(--sp-5);
+    color: var(--fg-secondary);
+  }
+  .section-footnote li strong { color: var(--fg); }
+  .section-footnote h2 { font-size: 1rem; }
+
+  /* ══════════════════════════════════════
+     BLOCKQUOTE — column width, hairlines top/bottom, no fill
+     ══════════════════════════════════════ */
+  blockquote {
+    margin: var(--sp-6) 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid rgba(var(--ink-rgb), .15);
+    color: var(--fg);
+    font-size: var(--fs-body); line-height: 1.8;
+  }
+  blockquote p { font-size: 1rem; line-height: 1.75; color: var(--fg); margin-bottom: 0; }
+  blockquote > p + p { margin-top: 0.6em; }
+  /* nested quote: left rule; padding-left 1em = 17px from the container size */
+  blockquote .bq-nested {
+    margin: var(--sp-4) 0 var(--sp-3);
+    padding: var(--sp-4) var(--sp-5) var(--sp-4) 1em;
+    border: 0;
+    border-left: 2px solid var(--fg);
+  }
+  .bq-cite {
+    margin-top: 0.7em;
+    font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: 0.06em;
+    color: var(--fg-secondary); text-align: right;
+  }
+  .bq-cite cite { font-style: normal; }
+
+  /* ══════════════════════════════════════
+     PULLQUOTE — 2px top rule, "QUOTE" label in the rail, big text
+     ══════════════════════════════════════ */
+  .pullquote-swiss {
+    margin: var(--sp-9) 0; padding: 24px 0 0;
+    display: grid; grid-template-columns: var(--rail) 1fr; gap: var(--sp-6) var(--rail-gap);
+    border-top: 2px solid var(--fg);
+  }
+  .pullquote-swiss .pq-bar::before { content: "QUOTE"; font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: 0.12em; color: var(--fg-tertiary); }
+  .pullquote-swiss .pq-content p {
+    font-family: var(--font-sans);
+    font-size: var(--fs-quote); font-weight: 300;
+    line-height: 1.45; letter-spacing: -0.02em; margin-bottom: 0;
+    color: var(--fg);
+  }
+  .pullquote-swiss .accent-mark { color: var(--accent-ink); font-weight: 500; }
+  .pq-cite { margin-top: var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-meta); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-tertiary); }
+  .pq-cite::before { content: "— "; }
+
+  /* ══════════════════════════════════════
+     HIGHLIGHT — palette block, label in the rail
+     ══════════════════════════════════════ */
+  .highlight-swiss {
+    margin: var(--sp-5) 0;
+    padding: var(--sp-6) var(--sp-7);
+    background: var(--hl-bg);
+    display: grid; grid-template-columns: var(--rail) 1fr; column-gap: var(--rail-gap);
+  }
+  /* each palette sets its own fg/label colour (yellow/green use dark text) */
+  .highlight-swiss .hl-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--hl-label);
+  }
+  .highlight-swiss .hl-body p {
+    font-size: 1.15rem; font-weight: 400;
+    line-height: 1.55; margin-bottom: 0;
+    color: var(--hl-fg);
+  }
+  .highlight-swiss .hl-body strong,
+  .highlight-swiss .hl-body b,
+  .highlight-swiss .hl-body a {
+    color: var(--hl-fg);
+  }
+
+  /* ══════════════════════════════════════
+     DEF CARD — card with left/right split
+     ══════════════════════════════════════ */
+  .def-card-swiss {
+    margin: var(--sp-6) 0;
+    display: grid; grid-template-columns: 3fr 9fr; gap: var(--sp-7);
+    align-items: baseline;
+    background: var(--bg-card);
+    padding: var(--sp-5) var(--sp-6);
+  }
+  .def-card-swiss .dc-label {
+    display: block; font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-ink, var(--accent)); margin-bottom: 2px;
+  }
+  .def-card-swiss .dc-term { font-size: 1.05rem; font-weight: 600; }
+  .def-card-swiss .dc-body { font-size: var(--fs-small); line-height: 1.6; color: var(--fg-secondary); }
+
+  /* ══════════════════════════════════════
+     PROCESS — numbered cards
+     ══════════════════════════════════════ */
+  .process { margin: var(--sp-9) 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+  .process-step {
+    display: flex; gap: var(--sp-6);
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--bg-card);
+  }
+  .process-num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label); font-weight: 700;
+    color: var(--accent-ink, var(--accent)); flex: 0 0 32px;
+  }
+  .process-content { flex: 1; }
+  .process-title { font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+  .process-desc { font-size: 0.88rem; color: var(--fg-secondary); line-height: 1.55; }
+
+  /* ══════════════════════════════════════
+     ASIDE — contextual note card
+     ══════════════════════════════════════ */
+  .aside-card {
+    margin: var(--sp-6) 0;
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--bg-card);
+    display: flex; gap: var(--sp-5);
+    align-items: flex-start;
+  }
+  .aside-icon {
+    flex-shrink: 0;
+    color: var(--accent-ink, var(--accent));
+    padding-top: 2px;
+  }
+  .aside-icon svg { display: block; }
+  .aside-title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-ink, var(--accent));
+    margin-bottom: var(--sp-3);
+  }
+  .aside-content p {
+    font-size: 0.88rem; line-height: 1.6;
+    color: var(--fg-secondary); margin-bottom: 0;
+  }
+
+  /* ══════════════════════════════════════
+     SUMMARY CARD — key takeaway grid
+     ══════════════════════════════════════ */
+  .summary-card { margin: var(--sp-9) 0; }
+  .summary-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--bg);
+    background: var(--fg);
+    display: inline-block;
+    padding: var(--sp-3) var(--sp-5);
+    margin-bottom: var(--sp-5);
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--sp-4);
+  }
+  .summary-item {
+    background: var(--bg-card);
+    padding: var(--sp-5) var(--sp-6);
+  }
+  .summary-item-title {
+    font-weight: 600; font-size: 0.95rem;
+    margin-bottom: var(--sp-3);
+  }
+  .summary-item-desc {
+    font-size: 0.85rem; line-height: 1.55;
+    color: var(--fg-secondary);
+  }
+
+  /* ══════════════════════════════════════
+     EMBED CARD — AI-generated SVG/UI preview
+     ══════════════════════════════════════ */
+  .embed-card {
+    margin: var(--sp-9) 0;
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+  .embed-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: var(--sp-4) var(--sp-6);
+    background: var(--fg);
+    color: var(--bg);
+    display: inline-block;
+  }
+  .embed-body {
+    padding: var(--sp-7);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 200px;
+  }
+  .embed-body svg { max-width: 100%; height: auto; }
+  .embed-caption {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--fg-tertiary);
+    padding: 0 var(--sp-6) var(--sp-5);
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════
+     TABLE — top rule, ruled rows, light zebra
+     ══════════════════════════════════════ */
+  /* bare tables (only reachable through raw HTML inside an embed) */
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  th {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-align: left; padding: var(--sp-3) var(--sp-5);
+    background: var(--fg); color: var(--bg);
+  }
+  td { padding: var(--sp-3) var(--sp-5); vertical-align: top; line-height: 1.55; }
+  tr:nth-child(even) td { background: var(--bg-card); }
+
+  .table-wrap { margin: 2em 0; overflow-x: auto; }
+  /* !important on min-width / margin: beats inline styles on tables pasted as raw HTML */
+  .table-wrap table { width: 100%; min-width: 0 !important; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; table-layout: auto; }
+  .table-wrap > table { margin: 0 !important; }
+  .table-wrap th {
+    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0; text-transform: none; text-align: left;
+    color: var(--fg); background: none;
+    padding: 10px 12px;
+    border-top: 2px solid var(--fg); border-bottom: 1.5px solid var(--fg);
+    vertical-align: bottom; line-height: 1.35;
+  }
+  .table-wrap td { padding: 9px 12px; color: var(--fg); border-bottom: 1px solid rgba(var(--ink-rgb), .09); vertical-align: top; line-height: 1.45; background: none; }
+  .table-wrap td:first-child { white-space: nowrap; }
+  .table-wrap tbody tr:nth-child(even) td { background: rgba(var(--ink-rgb), .025); }
+  .table-wrap .al-num, .table-wrap .al-right { text-align: right; }
+  .table-wrap td.al-num, .table-wrap td.al-right { white-space: nowrap; }
+  .table-wrap .al-center { text-align: center; }
+  .table-wrap td strong { color: var(--accent-ink, var(--accent)); font-weight: 700; }
+  .table-wrap td small, .table-wrap td .sub { color: var(--fg-tertiary); font-size: 0.78em; }
+  .table-caption { caption-side: top; margin-bottom: 10px; }
+
+  /* ══════════════════════════════════════
+     CHART — native bar chart (```chart → .hchart)
+     ══════════════════════════════════════ */
+  .hchart { margin-top: 2.2em; margin-bottom: 2.2em; padding: 30px 0; border-top: 2px solid var(--fg); }
+  .hc-title { font-family: var(--font-mono); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); margin-bottom: 22px; }
+  .hc-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 22px; font-size: 0.78rem; color: var(--fg-secondary); }
+  .hc-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; background: var(--hc-mute); }
+  .hc-row { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 18px; align-items: center; padding: 7px 0; }
+  .hc-group { padding: 16px 0; border-top: 1px solid rgba(var(--ink-rgb), .08); }
+  .hc-label { font-size: 0.82rem; color: var(--fg); line-height: 1.35; }
+  .hc-bars { display: grid; gap: 6px; }
+  .hc-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 20px; padding-right: 5em; }  /* room for the value after a 100% bar */
+  .hc-group .hc-bar { height: 14px; }
+  .hc-fill { display: block; height: 100%; background: var(--hc-mute); flex: none; }
+  .hc-val { font-size: var(--fs-meta); font-variant-numeric: tabular-nums; color: var(--fg-secondary); white-space: nowrap; }
+  .hc-group .hc-val { font-size: var(--fs-meta); }
+  .hc-hi .hc-fill, .hc-key.hc-hi i { background: var(--accent); }
+  .hc-hi .hc-val, .hc-row.hc-hi .hc-label { color: var(--fg); font-weight: 600; }
+  /* both series highlighted: the second one is lighter so the pair stays distinguishable */
+  .hc-s0.hc-hi ~ .hc-s1.hc-hi .hc-fill, .hc-key.hc-s0.hc-hi ~ .hc-key.hc-s1.hc-hi i { opacity: 0.6; }
+  .hc-na .hc-val { color: var(--fg-tertiary); font-style: italic; }
+  .hc-cap { margin-top: 20px; }
+
+  /* ══════════════════════════════════════
+     CODE BLOCK
+     ══════════════════════════════════════ */
+  pre {
+    margin: var(--sp-5) 0;
+    padding: var(--sp-5) var(--sp-6);
+    background: var(--fg);
+    color: var(--bg);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* ══════════════════════════════════════
+     FIGURES, IMAGE ROWS / STRIPS, MEDIA
+     ══════════════════════════════════════ */
+  figure img { width: 100%; height: auto; display: block; }
+  /* captions: first sentence bold as a label (.cap-lead) */
+  figcaption {
+    margin-top: var(--sp-3);
+    font-family: var(--font-sans); font-size: var(--fs-caption); font-weight: 500;
+    line-height: 1.55; letter-spacing: 0;
+    color: var(--fg-secondary, var(--fg));
+    text-align: left;
+  }
+  figcaption .cap-lead { display: block; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
+  .img-row figcaption .cap-lead, .img-strip figcaption .cap-lead { display: inline; margin-right: .4em; }
+
+  .figure-card { grid-column: 1 / -1; margin: var(--sp-8) 0; }
+  .figure-card img { object-fit: cover; }
+  .figure-card figcaption { padding: 0 var(--sp-3); }
+  /* single figure: caption hangs in the left margin, bottom-aligned with the image */
+  .section > .figure-card { position: relative; }
+  .section > .figure-card > figcaption {
+    position: absolute; right: calc(100% + 24px); bottom: 0; width: 160px;
+    margin: 0 !important;           /* beats ui.css print .figure-card > figcaption margin-top */
+    padding: 8px 0 2px;
+    border-top: 1px solid var(--fg);
+  }
+
+  .img-row { display: grid; gap: 12px; margin-top: 2.2em; margin-bottom: 2.2em; }
+  .img-row-2 { grid-template-columns: 1fr 1fr; }
+  .img-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .img-row .figure-card { margin: 0; }
+  .img-row > .figure-card { min-width: 0; grid-column: auto; }  /* side by side, not one full-width card per row */
+  .img-row .figure-card img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .img-strip-wrap { margin-top: 2.2em; margin-bottom: 2.2em; }
+  .img-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .img-strip .figure-card { flex: 0 0 62%; margin: 0; scroll-snap-align: start; }
+  .img-strip-hint { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--fg-tertiary); text-align: right; margin-top: 6px; }
+
+  .media-embed video, .media-embed iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; display: block; border: 0; background: #000; }
+
+  /* ══════════════════════════════════════
+     GALLERY — placeholder grid
+     ══════════════════════════════════════ */
+  .gallery-grid {
+    margin: var(--sp-9) 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5);
+  }
+  .gallery-grid-item .img-placeholder { aspect-ratio: 16/10; }
+  .gallery-grid-item .gallery-cap {
+    font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 500;
+    letter-spacing: 0.06em; color: var(--fg-tertiary);
+    margin-top: var(--sp-3); text-transform: uppercase;
+  }
+
+  .img-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: var(--bg-card);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .img-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4' cy='4' r='.8' fill='%23d4d4d2'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+  .img-placeholder span {
+    font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-tertiary); position: relative; z-index: 1;
+    background: var(--bg-card); padding: 2px 10px;
+  }
+
+  /* ══════════════════════════════════════
+     TOC SIDEBAR (open/push behaviour lives in ui.css)
+     ══════════════════════════════════════ */
+  .toc {
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 100;
+  }
+
+  .toc-toggle {
+    position: fixed;
+    left: var(--sp-6); top: var(--sp-6);
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-card);
+    border: none; cursor: pointer;
+    color: var(--fg-tertiary);
+    transition: background 0.15s, color 0.15s;
+    z-index: 102;
+  }
+  .toc-toggle:hover { background: var(--fg); color: var(--bg); }
+
+  .toc-panel {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 320px !important;          /* beats ui.css narrow-screen drawer width min(300px, 86vw) */
+    background: var(--bg-card);
+    border-right: 1px solid rgba(var(--ink-rgb), .07);
+    padding: var(--sp-12) var(--sp-6) var(--sp-7);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    scrollbar-width: thin;
+    scrollbar-color: var(--fg-placeholder) transparent;
+    z-index: 101;
+  }
+
+  .toc-open .toc-panel { transform: translateX(0); }
+  .toc-open .toc-toggle { background: var(--fg); color: var(--bg); }
+
+  .toc-header {
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--fg-tertiary);
+    margin-bottom: 18px;
+  }
+
+  /* TOC text ≥ body size; narrow tabular number column */
+  .toc-item {
+    display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; gap: 0 10px;
+    padding: 9px 0;
+    font-size: var(--fs-body); font-weight: 400;
+    color: var(--fg-secondary);
+    text-decoration: none;
+    line-height: 1.55;
+    transition: color 0.15s;
+  }
+  .toc-item:hover { color: var(--fg); }
+  .toc-item.toc-active { color: var(--accent-ink, var(--accent)); font-weight: 600; }
+
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-placeholder);
+    flex-shrink: 0; width: 24px;
+  }
+  .toc-active .toc-num { color: var(--accent-ink, var(--accent)); }
+
+  /* ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ */
+  /* scoped to the page footer so it doesn't leak into blockquote footer.bq-cite */
+  .container > footer, .divider-dot {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gutter);
+  }
+  .divider-dot { display: block; margin: var(--sp-10) auto; text-align: center; color: var(--fg-placeholder); font-size: 14px; letter-spacing: 10px; }
+  .container > footer { padding: var(--sp-10) 0 var(--sp-12); text-align: center; }
+  .container > footer > * { grid-column: 1 / -1; }
+  .container > footer p { font-family: var(--font-mono); font-size: var(--fs-meta); font-weight: 500; letter-spacing: 0.14em; color: var(--fg-tertiary); text-transform: uppercase; }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE
+     ══════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    /* single flowing column; the rail content moves back above the text */
+    .section { display: block; }
+    .section > p, .section > ul, .section > ol, .section > blockquote,
+    .section > h3, .section > .section-header { max-width: var(--col); margin-left: auto; margin-right: auto; }
+    .section-header .section-number { position: static; width: auto; margin-bottom: 8px; font-size: 28px; }
+    .section > .figure-card > figcaption { position: static; width: auto; margin-top: 8px !important; /* beats ui.css print */ }
+  }
+
+  @media (max-width: 1024px) {
+    .container { padding: 0 var(--sp-9); }
+    .doc-chrome { padding-top: 76px; }  /* the fixed TOC button (24 + 40px) sits over the left margin */
+    .section-number { font-size: 14px; font-weight: 500; color: var(--accent-ink, var(--accent)); letter-spacing: 0.14em; }
+    .hero-cover .hero-bg { height: 360px; }
+    .hero-cover h1 { font-size: 2.4rem; }
+    .def-card-swiss { grid-template-columns: 1fr; gap: var(--sp-3); }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 1000px) {
+    .doc-chrome { grid-template-columns: 1fr; grid-template-areas: "bar" "tags" "meta"; }
+    .doc-chrome > .doc-chrome-meta { justify-self: start; }
+    .pullquote-swiss, .highlight-swiss { grid-template-columns: minmax(0,1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .img-row-3 { grid-template-columns: 1fr 1fr; }
+    .img-strip .figure-card { flex-basis: 85%; }
+  }
+
+  @media (max-width: 640px) {
+    html, body { overflow-x: hidden; }
+    .container { padding: 0 var(--sp-6); }
+    /* chrome: wraps instead of overflowing; top padding clears the fixed TOC button */
+    .doc-chrome { padding-top: 72px; row-gap: 14px; }
+    .doc-chrome > .doc-chrome-bar { flex-wrap: wrap; gap: 6px 12px; padding: 12px 14px; font-size: var(--fs-meta); letter-spacing: .1em; margin-bottom: 0; }
+    .doc-chrome-bar .chrome-l, .doc-chrome-bar .chrome-r { gap: .8em; flex-wrap: wrap; min-width: 0; }
+    .doc-chrome-bar .chrome-sep { width: 14px; }
+    .doc-chrome-meta { gap: 6px 1.2em; font-size: var(--fs-meta); letter-spacing: .08em; }
+    .doc-chrome-meta .cm-dot { display: none; }
+    .doc-chrome-meta .cm-item { min-width: 0; flex-wrap: wrap; }
+    .doc-chrome-tags { gap: 6px; }
+    .doc-chrome-tags .chrome-tag { padding: 3px 10px; font-size: var(--fs-meta); }
+    /* hero: image on top, text below on the dark block (no overlay clipping) */
+    .hero-cover { display: flex; flex-direction: column; overflow: visible; }
+    .hero-cover::before { bottom: auto; height: 220px; }
+    .hero-cover .hero-bg { height: 220px; opacity: .55; }
+    .hero-cover .hero-overlay { position: relative; inset: auto; padding: 22px 20px 26px; }
+    .hero-cover h1, :lang(zh) .hero-cover h1 { font-size: 1.75rem; line-height: 1.28; letter-spacing: -0.01em; margin-bottom: 14px; overflow-wrap: anywhere; }
+    .hero-cover .hero-subtitle { font-size: .95rem; line-height: 1.7; color: rgba(var(--paper-rgb), .78); }
+    .hero-cover .hero-kicker { margin-bottom: 12px; }
+    .section-header .section-number { font-size: 24px; }
+    .pullquote-swiss .pq-content p { font-size: 1.2rem; }
+    .hc-row { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════
+     PRINT (shared pagination rules live in ui.css)
+     ══════════════════════════════════════ */
+  @media print {
+    .hero-cover .hero-bg { filter: brightness(0.4); }
+    .def-card-swiss, .aside-card, .process-step { background: var(--grey-1); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    a { color: inherit; }
+    /* ui.css print forces img width:auto; stretch keeps the cover image full-bleed */
+    .hero-cover .hero-bg { justify-self: stretch; }
+    /* the rail grid doesn't fit the page: single flow, rail content inline */
+    .pullquote-swiss, .highlight-swiss { display: block; }
+    .pullquote-swiss .pq-bar { display: none; }
+    .section > .figure-card > figcaption { border-top: 0; padding-top: 6px; }
+    .img-strip { overflow: visible; }
+    .img-strip-hint { display: none; }
+  }
+
+  /* ========================================
+     FOOTNOTES — [^n] references and the list at the end
+     ======================================== */
+  sup.fn-ref { font-size: .72em; line-height: 0; margin-left: 1px; }
+  sup.fn-ref a, .fn-back { color: var(--accent-ink); text-decoration: none; }
+  .footnotes li { scroll-margin-top: 80px; }
+
+  /* Phones: diagrams keep a readable size and scroll sideways; table headers don't break inside a word */
+  .table-wrap th { word-break: keep-all; }
+  @media (max-width: 640px) {
+    .embed-body { overflow-x: auto; }
+    .embed-body > svg { min-width: 520px; }
+  }
+</style>
+<style>  /* ══════════════════════════════════════
+     UI OVERLAY — Settings, Share, Edit
+     Shared across all themes
+     ══════════════════════════════════════ */
+
+  /* ── Editable text ── */
+  [contenteditable] {
+    outline: none;
+    cursor: text;
+    transition: background 0.15s;
+    border-radius: 2px;
+  }
+  [contenteditable]:hover {
+    background: rgba(0,0,0,0.03);
+  }
+  [contenteditable]:focus {
+    background: rgba(0,0,0,0.05);
+    box-shadow: 0 0 0 2px var(--accent, #002FA7);
+  }
+
+  /* ── FAB container (bottom-right) ── */
+  .hf-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .hf-fab-btn {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--fg, #0a0a0a);
+    color: var(--bg, #fafaf8);
+    border: none; border-radius: 0; cursor: pointer;
+    transition: opacity 0.15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .hf-fab-btn:hover { opacity: 0.85; }
+  .hf-fab-btn svg { width: 20px; height: 20px; }
+
+  /* ── Dropdown menu (share + settings) ── */
+  .hf-dropdown {
+    position: absolute;
+    background: var(--fg, #0a0a0a);
+    color: var(--bg, #fafaf8);
+    min-width: 220px;
+    padding: 8px 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 210;
+  }
+  .hf-dropdown.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .hf-fab .hf-dropdown { right: 0; bottom: calc(100% + 6px); }
+
+  .hf-dropdown-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 13px; font-weight: 400;
+    cursor: pointer;
+    transition: background 0.1s;
+    border: none; background: none; color: inherit;
+    width: 100%; text-align: left;
+  }
+  .hf-dropdown-item:hover { background: rgba(255,255,255,0.08); }
+  .hf-dropdown-item svg { width: 16px; height: 16px; opacity: 0.5; }
+
+  .hf-dropdown-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 6px 0;
+  }
+
+  .hf-dropdown-label {
+    padding: 8px 16px 4px;
+    font-family: var(--font-mono, monospace);
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.35;
+  }
+
+  /* ── Color swatches ── */
+  .hf-swatches {
+    display: flex; gap: 6px;
+    padding: 6px 16px 10px;
+  }
+  .hf-swatch {
+    -webkit-appearance: none; appearance: none; padding: 0;
+    width: 28px; height: 28px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .hf-swatch:hover { border-color: rgba(255,255,255,0.3); }
+  .hf-swatch.active { border-color: var(--bg, #fff); }
+  .hf-swatch.active::after {
+    content: '✓';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  /* ── Font options ── */
+  .hf-font-options {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 4px 16px 8px;
+  }
+  .hf-font-option {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none; background: none; color: inherit;
+    width: 100%; text-align: left;
+    transition: background 0.1s;
+  }
+  .hf-font-option:hover { background: rgba(255,255,255,0.08); }
+  .hf-font-option.active { background: rgba(255,255,255,0.12); }
+  .hf-font-option .font-preview {
+    font-size: 15px; font-weight: 300;
+    opacity: 0.7;
+  }
+  .hf-font-option .font-name {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; opacity: 0.4;
+  }
+
+  /* ── Print hide UI ── */
+  @media print {
+    .hf-fab,.toc,.toc-scrim { display: none !important; }
+    [contenteditable] { box-shadow: none !important; background: none !important; }
+  }
+
+  /* ── TOC layout behaviour (shared) ──
+     Root cause of the old "TOC covers half the article" bug: the panel is a
+     280px fixed overlay, while the article container starts ~120px from the
+     left edge on a 1440px screen, so opening it always covered the text.
+     Fix: on wide screens opening the TOC pushes the page (body padding-left),
+     so nothing is covered; on narrow screens it is a drawer with a scrim and
+     closes on outside click / Esc. */
+  .toc { width: 0; height: 0; overflow: visible; pointer-events: none; }
+  .toc-toggle, .toc-panel { pointer-events: auto; }
+  .toc-panel { visibility: hidden; transition: transform 0.25s cubic-bezier(.2,0,.38,.9), visibility 0s linear 0.25s; }
+  .toc-open .toc-panel { visibility: visible; transition: transform 0.25s cubic-bezier(.2,0,.38,.9); }
+  body { transition: padding-left 0.25s cubic-bezier(.2,0,.38,.9); }
+  .toc-scrim { display: none; }
+  @media (min-width: 1025px) {
+    html.toc-is-open body { padding-left: 300px; }
+  }
+  @media (max-width: 1024px) {
+    .toc-scrim {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(0,0,0,0.28);
+    }
+    html.toc-is-open .toc-scrim { display: block; }
+    .toc-panel { width: min(300px, 86vw); }
+  }
+
+  /* ══════════════════════════════════════
+     PRINT / PDF — pagination (shared by both styles)
+     Root cause of the "half-empty page" bug: style-magazine.css had
+     `.hero, .section { break-inside: avoid }`, and both themes lay sections
+     out as CSS grids; any chapter taller than the remaining space jumped to
+     the next page whole. Rules now: only small atomic blocks avoid breaking,
+     long containers flow across pages, headings stick to what follows.
+     ══════════════════════════════════════ */
+  /* Page margins live inside the page (container padding repeated on every page via
+     box-decoration-break), so the theme's paper colour fills the whole sheet — Chrome
+     doesn't paint @page margins, which left a white frame around dark themes. */
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body, body * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html { background: var(--bg); }
+    html.toc-is-open body, body { padding-left: 0 !important; }
+    .container { max-width: none !important; padding: 14mm 12mm 16mm !important; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .embed-label, .summary-label, .aside-title { break-after: avoid; }
+    /* grid fragmentation is fragile — flow sections as blocks on paper */
+    .section, .hero, footer, .container > .pullquote { display: block !important; }
+    .section-header { display: block !important; }
+    .section, .hero, .process, .gallery, .gallery-grid, .summary-card,
+    .summary-grid, .table-wrap, table, ul, ol, pre, .chart-row,
+    .embed-card, .data-figure { break-inside: auto !important; }
+
+    /* headings never end a page */
+    h1, h2, h3, h4, h5, .section-number, .section-header, .hero-kicker,
+    .def-card-label, .hl-label, .toc-header { break-after: avoid; break-inside: avoid; }
+    p { orphans: 3; widows: 3; }
+
+    /* small atomic blocks: keep whole */
+    blockquote, .def-card, .def-card-swiss, .highlight-card, .highlight-swiss,
+    .pullquote, .pullquote-swiss, .aside-card, .process-step, .big-number,
+    .summary-item, .gallery-item, li, tr, .callout { break-inside: avoid; }
+
+    /* image + caption travel together; cap height (120mm ≈ 45% of an A4 text area). Residual gap: a heading kept with a big figure can still leave up to ~half a page — intended (no orphan heading). so a figure never strands more than ~half a page */
+    figure, .figure-card { break-inside: avoid; }
+    figure img, .figure-card img, img { max-height: 120mm; width: auto; max-width: 100%; object-fit: contain; }
+    figcaption, .figure-caption, .caption { break-before: avoid; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+    .section { padding-top: 12mm !important; padding-bottom: 4mm !important; }
+    a { text-decoration: none; }
+  }
+
+  /* ══════════════════════════════════════
+     PRINT v0.14 — blank-space budget (≤25% per page)
+     A block that can't split leaves at most its own height as a gap, so every
+     unsplittable block is capped well under a quarter page; everything tall
+     (tables, charts, quotes) is allowed to split. Screen layout untouched.
+     ══════════════════════════════════════ */
+  @media print {
+    .section { padding-top: 5mm !important; padding-bottom: 2mm !important; margin-top: 0 !important; border: 0 !important; }
+    .section::before { content: none !important; }
+    .section > .section-number { margin-bottom: 2mm !important; }
+    .section h2, .section-header { margin-bottom: 4mm !important; }
+    .hero { padding-top: 0 !important; padding-bottom: 4mm !important; }
+    .hero::after { margin-top: 3mm !important; }
+    .doc-chrome { padding-top: 0 !important; padding-bottom: 4mm !important; }
+    .hero-cover, .hero-cover .hero-bg { min-height: 0 !important; height: 60mm !important; }
+
+    /* media: shrink to fit instead of jumping */
+    figure img, .figure-card img, .img-row img, .img-strip img, img { max-height: 58mm !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; margin-left: auto; margin-right: auto; }
+    .img-row img { max-height: 42mm !important; }
+    .media-embed video, .media-embed iframe { max-height: 58mm !important; }
+    figure, .figure-card { margin-top: 3mm !important; margin-bottom: 3mm !important; }
+    .figure-card > figcaption { margin-top: 1.5mm !important; text-align: center; }  /* images shrink and centre on paper */
+
+    /* headings stay with the next *line*, not with a whole big block */
+    h2, h3, .section-header, .section-number { break-after: avoid; }
+    .section-header + .figure-card, h2 + .figure-card, .section-number + h2 + .figure-card,
+    h2 + .table-wrap, h2 + .hchart, .section-header + .hchart, .section-header + .table-wrap { break-before: auto !important; }
+
+    /* tables: split across pages, header row repeats */
+    .table-wrap, .table-wrap table { break-inside: auto !important; overflow: visible !important; }
+    .table-wrap thead { display: table-header-group; }
+    .table-wrap tr { break-inside: avoid; }
+    .table-caption { break-after: avoid; }
+
+    /* charts: allowed to split between rows/groups */
+    .hchart { break-inside: auto !important; padding-top: 4mm !important; padding-bottom: 4mm !important; margin-top: 4mm !important; margin-bottom: 4mm !important; }
+    .hc-row, .hc-group, .hc-legend { break-inside: avoid; }
+    .hc-title, .hc-legend { break-after: avoid; }
+
+    /* quotes / cards may split when long; small ones still stay whole via orphans/widows */
+    blockquote, .pullquote, .pullquote-swiss, .highlight-card, .highlight-swiss { break-inside: auto !important; }
+    .pullquote, .pullquote-swiss { padding-top: 5mm !important; padding-bottom: 5mm !important; margin-top: 4mm !important; margin-bottom: 4mm !important; }
+    .img-row, .img-strip-wrap { margin-top: 3mm !important; margin-bottom: 3mm !important; }
+    p { orphans: 2; widows: 2; }
+  }
+  @media print {
+    figure img, .figure-card img, img { max-height: 54mm !important; }
+    .img-strip { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .img-strip .figure-card { flex: none !important; }
+    .img-strip img, .img-row img { max-height: 34mm !important; }
+  }
+  @media print {
+    /* heading followed directly by an unsplittable media block: don't drag the heading along */
+    .section-header:has(+ .figure-card), .section-header:has(+ .img-row), .section-header:has(+ .media-embed),
+    h2:has(+ .figure-card), h2:has(+ .img-row), h2:has(+ .media-embed),
+    .section-number:has(+ h2 + .figure-card) { break-after: auto !important; }
+  }
+  @media print { figure img, .figure-card img, img { max-height: 50mm !important; } .section-header .section-number { font-size: 20px !important; } }
+  @media print { .section-header + .figure-card img, h2 + .figure-card img { max-height: 38mm !important; } }
+  @media print { .section-header .section-number { display: inline-block !important; margin: 0 4mm 0 0 !important; } .section-header h2 { display: inline !important; } .section-header { margin-bottom: 3mm !important; } .figure-card { margin-top: 2mm !important; } }
+  @media print { h3 + .figure-card img { max-height: 38mm !important; } .hc-group { padding: 2mm 0 !important; } .hc-group .hc-bar { height: 10px !important; } .hc-bars { gap: 3px !important; } .hc-legend { margin-bottom: 3mm !important; } .hc-title { margin-bottom: 3mm !important; } .hc-row { padding: 1mm 0 !important; } .hc-bar { height: 13px !important; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-gz-fonts="inter noto-sans-sc jetbrains-mono" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
+</head>
+<body>
+
+<div class="toc-scrim" id="toc-scrim"></div>
+<nav class="toc" id="toc">
+  <button class="toc-toggle" id="toc-toggle" aria-label="Toggle table of contents">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h10M2 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <div class="toc-panel" id="toc-panel">
+    <div class="toc-header">目录</div>
+    <a class="toc-item" href="#s-01"><span class="toc-num">01</span>系统架构</a>
+<a class="toc-item" href="#s-02"><span class="toc-num">02</span>接线表</a>
+<a class="toc-item" href="#s-03"><span class="toc-num">03</span>传感器与标定</a>
+<a class="toc-item" href="#s-04"><span class="toc-num">04</span>五类告警与联动</a>
+<a class="toc-item" href="#s-05"><span class="toc-num">05</span>安全保护策略</a>
+<a class="toc-item" href="#s-06"><span class="toc-num">06</span>串口命令</a>
+<a class="toc-item" href="#s-07"><span class="toc-num">07</span>手机端</a>
+<a class="toc-item" href="#s-08"><span class="toc-num">08</span>钉钉推送排查</a>
+<a class="toc-item" href="#s-09"><span class="toc-num">09</span>踩坑记录</a>
+<a class="toc-item" href="#s-10"><span class="toc-num">10</span>参数总表</a>
+<a class="toc-item" href="#s-11"><span class="toc-num">11</span>附：一次完整验证</a>
+  </div>
+</nav>
+<div class="container">
+
+<div class="doc-chrome">
+  <div class="doc-chrome-bar">
+    <div class="chrome-l">
+      <span class="chrome-accent">PROJECT-DOC</span>
+      <span class="chrome-sep"></span>
+      <span>FINAL</span>
+    </div>
+    <div class="chrome-r">
+      <span>归藏 Page</span>
+      <span class="chrome-sep"></span>
+      <span>2026.11.07</span>
+    </div>
+  </div>
+  <div class="doc-chrome-rule"></div>
+  <div class="doc-chrome-meta">
+    <div class="cm-item"><span class="cm-key">author</span> <span class="cm-val">YG</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">date</span> <span class="cm-val">2026.11.07</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">reading</span> <span class="cm-val">约 12 分钟</span></div>
+  </div>
+  <div class="doc-chrome-tags"><span class="chrome-tag">ESP32</span><span class="chrome-tag">PlatformIO</span><span class="chrome-tag">IoT</span><span class="chrome-tag">项目备忘</span></div>
+</div>
+
+<header class="hero hero-cover">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&h=600&fit=crop" alt="" />
+  <div class="hero-overlay">
+    <div class="hero-kicker">PROJECT-DOC — 2026.11.07</div>
+    <h1>智能大棚监控系统</h1>
+    <p class="hero-subtitle">从智能门锁改造而来 · 接线 / 标定 / 告警联动 / 钉钉排查 完整备忘</p>
+  </div>
+</header>
+<section class="section" id="s-0"><p>ESP32-WROOM 主控的模拟大棚：环境采集 → 安全保护 → 三路执行 → 手机端监控与告警。</p>
+<p>由 <code>SmartDoorLock1</code>（智能门锁）改造而来，保留了实机验证过的 MQTT 框架、继电器驱动口径与非阻塞设计纪律，重写了传感器层、执行器层、控制策略与告警联动。</p>
+<div class="def-card def-card-swiss"><div class="dc-term"><span class="dc-label">术语</span>当前状态</div><div class="dc-body">代码已完成、反复实机调试并烧录运行。接线、标定、告警阈值均按 2026-11 实测值固化；本文即该版本的完整备忘。</div></div>
+<hr class="divider">
+<div class="embed-card"><div class="embed-label">系统分层</div><div class="embed-body"><svg viewBox='0 0 680 290' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='16' width='640' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='39' font-size='15' font-weight='700' fill='currentColor'>传感器层  sensor.cpp</text><text x='36' y='59' font-size='12' fill='currentColor'>DHT11 · 光敏 · 水位 · TDS/EC · pH(未接) → GreenhouseData（三态 status）</text><rect x='20' y='80' width='310' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='103' font-size='14' font-weight='700' fill='currentColor'>控制层  control.cpp</text><text x='36' y='123' font-size='12' fill='currentColor'>TDS 过高 / 水位过低 → 禁泵</text><rect x='350' y='80' width='310' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='366' y='103' font-size='14' font-weight='700' fill='currentColor'>执行器层  actuator.cpp</text><text x='366' y='123' font-size='12' fill='currentColor'>水泵 5 分钟硬上限 · 继电器 LOW 吸合</text><rect x='20' y='144' width='640' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='167' font-size='15' font-weight='700' fill='currentColor'>输出层</text><text x='36' y='187' font-size='12' fill='currentColor'>补光灯 grow_light · 告警 alert · 网页 web_server · MQTT net_report · 蜂鸣器</text><line x1='340' y1='70' x2='340' y2='80' stroke='var(--accent)' stroke-width='2'/><line x1='340' y1='134' x2='340' y2='144' stroke='var(--accent)' stroke-width='2'/><text x='340' y='230' text-anchor='middle' font-size='13' style='fill:var(--accent)'>control 只决定「该不该」· actuator 掌控所有 GPIO</text><text x='340' y='252' text-anchor='middle' font-size='11' fill='currentColor'>策略写得再离谱，水泵也会被硬上限切断</text></svg></div><div class="embed-caption">四层架构：策略与安全限制解耦，硬件写入永远在 actuator 兜底</div></div></section><section class="section" id="s-01"><div class="section-header"><div class="section-number">01</div><h2>系统架构</h2></div><pre><code>┌──────────────────────────────────────────────────────────────┐
+│  传感器层  sensor.cpp                                         │
+│  DHT11 · 光敏电阻 · 水箱水位 · TDS/EC · pH(未接)              │
+│            ↓ 统一写入 GreenhouseData（每路带三态 status）     │
+├──────────────────────────────────────────────────────────────┤
+│  控制层  control.cpp            执行器层  actuator.cpp        │
+│  TDS 过高 → 禁泵              安全限制独立于策略：           │
+│  水位过低 → 禁泵               水泵 5 分钟硬上限             │
+│            ↓                    两路继电器 LOW 吸合           │
+├──────────────────────────────────────────────────────────────┤
+│  输出层                                                       │
+│  grow_light  WS2812 补光灯     alert    告警检测 + 推送       │
+│  web_server  手机网页          net_report  MQTT / 钉钉        │
+│  buzzer     蜂鸣器                                            │
+└──────────────────────────────────────────────────────────────┘</code></pre>
+<div class="highlight-card highlight-swiss"><div class="hl-label">分层原则</div><div class="hl-body"><p><code>control</code> 只决定"该不该动作"，绝不直接碰 GPIO；<code>actuator</code> 掌控所有引脚与安全限制<span class="dash">——</span>策略写得再离谱，水泵也会被硬上限切断。</p></div></div>
+<h3>文件职责</h3>
+<figure class="table-wrap"><table><thead><tr><th>文件</th><th>职责</th></tr></thead><tbody><tr><td><code>main.cpp</code></td><td>主循环、串口命令、统一动作入口 <code>execAction()</code></td></tr><tr><td><code>config.h</code></td><td>全部引脚 / 阈值 / 参数</td></tr><tr><td><code>secrets.h</code></td><td>WiFi、MQTT、钉钉 webhook 凭据（含密钥，勿公开）</td></tr><tr><td><code>sensor.cpp</code></td><td>各路传感器统一接口，三态返回值 <code>READ_OK/SKIP/FAIL</code></td></tr><tr><td><code>actuator.cpp</code></td><td>水泵 + 风扇两路继电器；无条件先写硬件再更新状态</td></tr><tr><td><code>control.cpp</code></td><td>安全保护策略：TDS 过高 / 水位过低禁止水泵</td></tr><tr><td><code>alert.cpp</code></td><td>告警检测（带滞回）+ 联动 + 钉钉推送</td></tr><tr><td><code>grow_light.cpp</code></td><td>WS2812 补光灯（原状态灯功能已删除）</td></tr><tr><td><code>net_report.cpp</code></td><td>WiFi + MQTT 上报</td></tr><tr><td><code>web_server.cpp</code></td><td>手机网页端</td></tr><tr><td><code>buzzer.cpp</code></td><td>蜂鸣器（非阻塞）</td></tr></tbody></table></figure>
+<hr class="divider"></section><section class="section" id="s-02"><div class="section-header"><div class="section-number">02</div><h2>接线表</h2></div><p>仅 ADC1（GPIO32-39）可用：WiFi 开启后 ADC2 的 <code>analogRead</code> 会失败。它们都是<strong>纯输入脚</strong>，无内部上下拉，超压不可逆损坏。</p>
+<h3>2.1 引脚分配</h3>
+<figure class="table-wrap"><table><thead><tr><th class="al-num">GPIO</th><th>用途</th><th>方向</th><th>备注</th></tr></thead><tbody><tr><td class="al-num">18</td><td>蜂鸣器 I-O</td><td>输出</td><td>直连，不串电阻（模块自带驱动板）</td></tr><tr><td class="al-num">19</td><td>DHT11 DATA</td><td>双向</td><td>4.7kΩ 上拉到 3V3</td></tr><tr><td class="al-num">21 / 22</td><td>I2C SDA / SCL</td><td>—</td><td>当前无设备</td></tr><tr><td class="al-num">23</td><td>水泵继电器 IN</td><td>输出</td><td>跳线帽 H 端，LOW=吸合</td></tr><tr><td class="al-num">25</td><td>WS2812 DIN</td><td>输出</td><td>补光灯，8 颗，亮度 40</td></tr><tr><td class="al-num">26</td><td>风扇继电器 IN</td><td>输出</td><td>跳线帽 H 端，LOW=吸合</td></tr><tr><td class="al-num">34</td><td>水箱水位 AO</td><td>模拟输入</td><td>已标定</td></tr><tr><td class="al-num">35</td><td>pH AO</td><td>模拟输入</td><td>未接</td></tr><tr><td class="al-num">36</td><td>光敏电阻 AO</td><td>模拟输入</td><td>板上丝印 <code>SP</code></td></tr><tr><td class="al-num">39</td><td>TDS 模块 AO</td><td>模拟输入</td><td>板上丝印 <code>SN</code></td></tr></tbody></table></figure>
+<div class="aside-card"><div class="aside-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><div class="aside-content"><div class="aside-title">GPIO27 已弃用</div><p>过热事故后该脚输出低电平却带不动光耦。水泵继电器已移至 GPIO23，接线时别再照旧文档接 27。</p></div></div>
+<p>表：GPIO27 因过热事故驱动能力受损，水泵继电器已移至 GPIO23。</p>
+<h3>2.2 供电分域</h3>
+<figure class="table-wrap"><table><thead><tr><th>电源</th><th>供给</th></tr></thead><tbody><tr><td>USB（电脑）</td><td>ESP32 主板</td></tr><tr><td>充电头 5V</td><td>继电器 ×2、水泵、风扇、TDS、灯带</td></tr></tbody></table></figure>
+<p>> <strong>两路电源的 GND 必须连通（共地）</strong>，否则 PWM 无参考电平、继电器不动作、模拟读数乱跳。</p>
+<h3>2.3 关键接法</h3>
+<div class="gallery-grid"><div class="gallery-grid-item"><div class="img-placeholder"><span>DHT11</span></div><div class="gallery-cap">VCC→3V3 · DATA→GPIO19 串 4.7kΩ 上拉 · GND→GND</div></div><div class="gallery-grid-item"><div class="img-placeholder"><span>光敏电阻</span></div><div class="gallery-cap">VCC→3V3 直连排针 · AO→GPIO36 · GND→GND</div></div><div class="gallery-grid-item"><div class="img-placeholder"><span>TDS 模块</span></div><div class="gallery-cap">VCC→5V（公式按 5V 标定）· AO→GPIO39 · 拔掉保护套</div></div><div class="gallery-grid-item"><div class="img-placeholder"><span>水泵 / 风扇继电器</span></div><div class="gallery-cap">IN→GPIO23 / 26 · COM→5V 轨 · NO→负载正极 · 跳线 H 端</div></div><div class="gallery-grid-item"><div class="img-placeholder"><span>WS2812 补光灯</span></div><div class="gallery-cap">VCC→5V · DIN→GPIO25 · 8 颗 / 亮度 40</div></div></div>
+<h3>2.4 水泵续流二极管（必加）</h3>
+<p>水泵是感性负载，断电瞬间产生反向电动势：</p>
+<pre><code>1N4007 阴极（白环）→ 水泵正极
+1N4007 阳极        → 水泵负极</code></pre>
+<blockquote><p>接反会短路烧电源。一个尖峰就足以让 ESP32 复位。</p></blockquote>
+<h3>2.5 未接 / 预留</h3>
+<figure class="table-wrap"><table><thead><tr><th>项目</th><th>引脚</th><th>状态</th></tr></thead><tbody><tr><td>pH 模块</td><td>GPIO35</td><td>未接，未标定</td></tr><tr><td>I2C 设备</td><td>21 / 22</td><td>无</td></tr></tbody></table></figure>
+<hr class="divider"></section><section class="section" id="s-03"><div class="section-header"><div class="section-number">03</div><h2>传感器与标定</h2></div><p>未标定的通道<strong>不输出垃圾数据</strong>，而是标记 <code>NOT_CALIBRATED</code> 并在界面显示 <code>--</code>。这是有意设计：宁可显示"没有"，也不给出错误的数字。</p>
+<figure class="table-wrap"><table><thead><tr><th>通道</th><th class="al-num">引脚</th><th>标定</th><th>实测值</th></tr></thead><tbody><tr><td>空气温湿度 DHT11</td><td class="al-num">19</td><td>数字</td><td>23°C / 57%（示例）</td></tr><tr><td>光照（光敏）</td><td class="al-num">36</td><td>已标定</td><td>遮光 2400 / 强光 500</td></tr><tr><td>水箱水位</td><td class="al-num">34</td><td>已标定</td><td>干 0 / 湿 1355</td></tr><tr><td>TDS / EC</td><td class="al-num">39</td><td>出厂公式</td><td>自来水约 10ppm</td></tr><tr><td>pH</td><td class="al-num">35</td><td>未标定</td><td>显示 <code>--</code></td></tr></tbody></table></figure>
+<blockquote><p>水位是电阻式探针：浸水越深 → 导通面积越大 → 输出电压越高 → ADC 越大。早期注释写的"越湿 ADC 越低"是错的，实测方向相反。</p></blockquote>
+<p>水位把<strong>当前水深当作 100%</strong>，再深会钳到 100%；低于 15% 触发"水位过低"。若换了水箱或明确了高水位线，重测两点即可。</p>
+<hr class="divider"></section><section class="section" id="s-04"><div class="section-header"><div class="section-number">04</div><h2>五类告警与联动</h2></div><p>每个条件都有独立滞回：触发后要回到 RESTORE 值才解除，避免在阈值附近反复推送。</p>
+<figure class="table-wrap"><table><thead><tr><th>告警</th><th>触发</th><th>恢复</th><th>等级</th><th>联动动作</th></tr></thead><tbody><tr><td>气温过高</td><td>≥ 29°C</td><td>≤ 28°C</td><td>warn</td><td>无</td></tr><tr><td>TDS 过高</td><td>≥ 800ppm</td><td>≤ 700ppm</td><td>warn</td><td><strong>禁止水泵启动 + 强制停泵</strong></td></tr><tr><td>光照过低</td><td>< 5%</td><td>> 10%</td><td>warn</td><td><strong>开启补光灯</strong></td></tr><tr><td>水位过低</td><td>< 15%</td><td>≥ 15%</td><td>warn</td><td><strong>禁止水泵启动</strong></td></tr><tr><td>控制故障锁存</td><td>进入 <code>CTRL_FAULT</code></td><td>手动</td><td>fault</td><td>预留（当前无代码置位）</td></tr></tbody></table></figure>
+<h3>4.1 每个告警的响应通道</h3>
+<figure class="table-wrap"><table><thead><tr><th>通道</th><th>行为</th></tr></thead><tbody><tr><td>蜂鸣器</td><td>两声长鸣；静音时不响</td></tr><tr><td>补光灯</td><td>仅光照过低时白光点亮，其余时间熄灭</td></tr><tr><td>网页</td><td>顶部红色横幅，标注联动状态</td></tr><tr><td>钉钉</td><td><code>[sensor] …</code> 推送到手机</td></tr><tr><td>MQTT</td><td><code>greenhouse/alert</code> 主题</td></tr></tbody></table></figure>
+<h3>4.2 网页"关闭警报"按钮</h3>
+<p>点击后进入<strong>静音</strong>：蜂鸣器不响、钉钉不推送；告警检测本身照常运行，网页横幅仍显示。按钮变为绿色"警报已静音（点击恢复）"，再点一次解除。静音不写 Flash，复位后自动失效。</p>
+<h3>4.3 防刷屏</h3>
+<p>同类告警 10 分钟内不重发；任意两次推送间隔 ≥ 30 秒；蜂鸣器同一告警 60 秒内不重复。</p>
+<hr class="divider"></section><section class="section" id="s-05"><div class="section-header"><div class="section-number">05</div><h2>安全保护策略</h2></div><p><code>control</code> 层做两道拦截，优先级 <strong>TDS 过高 > 水位过低 > 正常</strong>：</p>
+<div class="process"><div class="process-step"><div class="process-num">01</div><div class="process-content"><div class="process-title">TDS 过高</div><div class="process-desc">一律禁止启动水泵，强制停止正在运行的泵。水质问题浇了反而伤植物。</div></div></div><div class="process-step"><div class="process-num">02</div><div class="process-content"><div class="process-title">水位过低</div><div class="process-desc">禁止启动、强制停泵，防止空转烧泵。数据不可用时放行。</div></div></div><div class="process-step"><div class="process-num">03</div><div class="process-content"><div class="process-title">actuator 兜底</div><div class="process-desc">水泵单次连续运行 5 分钟硬上限，与策略无关。</div></div></div></div>
+<hr class="divider"></section><section class="section" id="s-06"><div class="section-header"><div class="section-number">06</div><h2>串口命令</h2></div><p>115200 波特，命令以回车结束。</p>
+<figure class="table-wrap"><table><thead><tr><th>命令</th><th>作用</th></tr></thead><tbody><tr><td><code>pump on</code> / <code>pump off</code></td><td>手动控制水泵</td></tr><tr><td><code>wind on</code> / <code>wind off</code></td><td>手动控制风扇</td></tr><tr><td><code>alert mute</code> / <code>alert unmute</code></td><td>静音 / 解除静音</td></tr><tr><td><code>status</code></td><td>打印传感器 / 执行器 / 网络 / 告警全部状态</td></tr><tr><td><code>pushed</code></td><td>发一条钉钉测试推送</td></tr><tr><td><code>adcscan</code></td><td>一次性打印所有模拟引脚原始 ADC（排查用）</td></tr><tr><td><code>beep</code> / <code>beep alert</code></td><td>蜂鸣器测试</td></tr></tbody></table></figure>
+<h3>命令幂等</h3>
+<p>网页按钮发送显式 <code>pump on</code> / <code>pump off</code>，不再用"切换"语义<span class="dash">——</span>切换在状态被外部命令打乱后会导致"点关闭反而开启"。显式指令在设备已处于目标状态时直接短路，配合 3 秒网页命令去重，挡住重复提交。</p>
+<hr class="divider"></section><section class="section" id="s-07"><div class="section-header"><div class="section-number">07</div><h2>手机端</h2></div><h3>7.1 网页（局域网，最可靠）</h3>
+<p>同一 WiFi 下浏览器打开 <code>http://<板子IP>/</code>，板子 IP 在串口 <code>[Net]</code> 或 <code>status</code> 里看。页面每 500ms 刷新，含数据卡片、告警横幅、水泵 / 风扇 / 关闭警报按钮。未标定或故障的传感器显示 <code>--</code>。</p>
+<h3>7.2 MQTT</h3>
+<p>需要局域网内有 broker（笔记本跑 mosquitto）。默认只监听 <code>127.0.0.1</code>，ESP32 会连不上，需加 <code>listener 1883 0.0.0.0</code>。</p>
+<figure class="table-wrap"><table><thead><tr><th>主题</th><th>方向</th><th>内容</th></tr></thead><tbody><tr><td><code>greenhouse/sensor</code></td><td>设备 → 手机</td><td>环境数据 JSON，每 5s</td></tr><tr><td><code>greenhouse/state</code></td><td>设备 → 手机</td><td>在线状态 / 命令应答</td></tr><tr><td><code>greenhouse/alert</code></td><td>设备 → 手机</td><td>告警事件</td></tr><tr><td><code>greenhouse/cmd/<MAC></code></td><td>手机 → 设备</td><td>命令下发</td></tr></tbody></table></figure>
+<blockquote><p>MQTT 连接超时已从默认 15 秒压到 <strong>3 秒</strong>：broker 不在线时 <code>connect()</code> 会阻塞，连续 3 次重试意味着主循环可能卡死 45 秒，期间水泵超时保护失效。</p></blockquote>
+<h3>7.3 钉钉机器人（需外网）</h3>
+<p><code>secrets.h</code> 配 <code>WEBHOOK_HOST</code> / <code>WEBHOOK_PATH</code>，安全设置选"自定义关键词"，关键词填 <code>sensor</code>。手机热点通常没有真正的外网出口，推送会失败但不影响网页与 MQTT。</p>
+<hr class="divider"></section><section class="section" id="s-08"><div class="section-header"><div class="section-number">08</div><h2>钉钉推送排查</h2></div><p>调试这条链路踩了三个坑，逐一记录。</p>
+<h3>8.1 HTTP 200 不等于成功</h3>
+<p>钉钉 / 企微在限流或拒绝时 <strong>HTTP 仍返回 200</strong>，真正结果在响应体的 <code>errcode</code>：</p>
+<pre><code class="language-json">{&quot;errcode&quot;:130101,&quot;errmsg&quot;:&quot;send too fast&quot;}</code></pre>
+<p>早期只判断 HTTP 状态码，导致推送被丢弃却打印"成功"。现在解析 <code>errcode</code>：为 0 才算成功，否则打印具体错误码。</p>
+<h3>8.2 内容去重</h3>
+<p>钉钉对<strong>完全相同内容</strong>的消息会静默去重（返回 <code>errcode:0</code> 但手机不弹）。表现为"第一次能弹，后面都不弹"。解决：给每条消息加唯一后缀（运行毫秒数），保证内容各不相同。</p>
+<pre><code>[sensor] 测试推送 (123456)
+[sensor] 测试推送 (133456)   ← 内容不同，正常弹出</code></pre>
+<h3>8.3 WiFi 状态与失败退避</h3>
+<p><code>postWebhook()</code> 首行检查 <code>WiFi.status()</code>，断网时直接跳过。刚重启时 DNS 未就绪也会导致首次 HTTPS 失败，稍后重试即恢复。连续失败 3 次后模块暂停外网推送 10 分钟，避免每次主循环都去等 HTTP 超时拖慢系统。</p>
+<h3>8.4 排查顺序</h3>
+<ul class="checklist"><li>手机和板子是否连同一热点、热点是否真能上网</li><li>串口 <code>status</code> 看 <code>WiFi=OK</code></li><li>串口 <code>pushed</code> 看是否报"外网推送成功"</li><li>确认没有点过网页"关闭警报"（静音会跳过推送）</li><li>确认 <code>已推送</code> 计数在增长（没告警自然不推送）</li></ul>
+<hr class="divider">
+<div class="summary-card"><div class="summary-label">踩坑速查</div><div class="summary-grid"><div class="summary-item"><div class="summary-item-title">继电器关不掉</div><div class="summary-item-desc">5V 光耦回路，3.3V 仍点亮；统一 H 跳线、LOW 吸合</div></div><div class="summary-item"><div class="summary-item-title">水泵自己启动</div><div class="summary-item-desc">网页每 30s 重发 pump on；幂等 + 上限 5min + 3s 去重</div></div><div class="summary-item"><div class="summary-item-title">点了没反应</div><div class="summary-item-desc">幂等短路跳过硬件写入；改为无条件先写硬件</div></div><div class="summary-item"><div class="summary-item-title">首次告警静默</div><div class="summary-item-desc">节流计时初值 0；改 0x80000000UL</div></div><div class="summary-item"><div class="summary-item-title">水位读不到</div><div class="summary-item-desc">未标定 + 方向反；实测干 0 / 湿 1355</div></div><div class="summary-item"><div class="summary-item-title">钉钉只弹一条</div><div class="summary-item-desc">HTTP 200 藏 errcode；内容去重；加唯一后缀</div></div><div class="summary-item"><div class="summary-item-title">30s 就被强关</div><div class="summary-item-desc">上限太短调试误判；放宽到 5 分钟</div></div><div class="summary-item"><div class="summary-item-title">GPIO27 不吸合</div><div class="summary-item-desc">驱动能力受损；移泵到 GPIO23</div></div></div></div></section><section class="section" id="s-09"><div class="section-header"><div class="section-number">09</div><h2>踩坑记录</h2></div><figure class="table-wrap"><table><thead><tr><th class="al-num">#</th><th>现象</th><th>根因</th><th>修复</th></tr></thead><tbody><tr><td class="al-num">1</td><td>继电器"关不掉"</td><td>IN 是 5V 光耦回路：GND 吸合、3.3V 仍吸合（1.7V 压降仍点亮光耦 LED），只有悬空高阻才释放</td><td>两路统一 H 跳线、LOW 吸合</td></tr><tr><td class="al-num">2</td><td>GPIO27 继电器不吸合</td><td>过热事故后该脚驱动能力受损，输出低电平但带不动光耦</td><td>水泵继电器移到 GPIO23</td></tr><tr><td class="al-num">3</td><td>水泵"自己启动"</td><td>手机网页每 30s 重复发 <code>pump on</code>，叠加 30s 硬上限形成"超时→重开"循环</td><td>命令幂等 + 上限 30s→5min + 3s 网页去重</td></tr><tr><td class="al-num">4</td><td>按钮"点了没反应"</td><td><code>actuator_on/off</code> 幂等短路跳过了硬件写入，状态与实际脱节</td><td>改为无条件先写硬件再更新状态</td></tr><tr><td class="al-num">5</td><td>首次告警静默</td><td><code>lastPushMs</code> / <code>lastBeepMs</code> 初值 0，上电 10 分钟内被误判"刚推过"吞掉</td><td>初值改 <code>0x80000000UL</code></td></tr><tr><td class="al-num">6</td><td>水位读不到</td><td><code>WATER_CALIBRATED=false</code> + 标定方向反 + 探针未入水</td><td>实测干 0 / 湿 1355，改 <code>true</code></td></tr><tr><td class="al-num">7</td><td>钉钉只弹第一条</td><td>见 §8.1 / §8.2</td><td>解析 errcode + 唯一后缀</td></tr><tr><td class="al-num">8</td><td>水泵 30s 就被强关</td><td>上限太短，调试时刚启动就被切，紧接着网页又打开</td><td>放宽到 5 分钟</td></tr></tbody></table></figure>
+<div class="pullquote pullquote-swiss"><div class="pq-bar"></div><div class="pq-content"><p>这些几乎全是实机联调才暴露的问题，<span class="accent-mark">静态审查发现不了</span><span class="dash">——</span>尤其"3.3V 也能点亮光耦"这一条。</p></div></div>
+<hr class="divider"></section><section class="section" id="s-10"><div class="section-header"><div class="section-number">10</div><h2>参数总表</h2></div><h3>告警</h3>
+<figure class="table-wrap"><table><thead><tr><th>参数</th><th>值</th></tr></thead><tbody><tr><td>气温触发 / 恢复</td><td>29.0 / 28.0 °C</td></tr><tr><td>TDS 触发 / 恢复</td><td>800 / 700 ppm</td></tr><tr><td>光照触发 / 恢复</td><td>5 / 10 %</td></tr><tr><td>水位过低</td><td>15 %</td></tr><tr><td>同类重发间隔</td><td>600000 ms（10 分钟）</td></tr><tr><td>全局推送间隔</td><td>30000 ms</td></tr><tr><td>蜂鸣器冷却</td><td>60000 ms</td></tr></tbody></table></figure>
+<h3>执行器</h3>
+<figure class="table-wrap"><table><thead><tr><th>参数</th><th>值</th></tr></thead><tbody><tr><td><code>PUMP_MAX_ON_MS</code></td><td>300000（5 分钟）</td></tr><tr><td><code>PUMP_ON_LEVEL</code> / <code>FAN_ON_LEVEL</code></td><td>LOW / LOW</td></tr><tr><td><code>NUM_LEDS</code> / <code>LED_BRIGHTNESS</code></td><td>8 / 40</td></tr></tbody></table></figure>
+<h3>网络</h3>
+<figure class="table-wrap"><table><thead><tr><th>参数</th><th>值</th></tr></thead><tbody><tr><td><code>REPORT_SENSOR_MS</code></td><td>5000</td></tr><tr><td><code>WIFI_RETRY_MS</code></td><td>30000</td></tr><tr><td><code>MQTT_SOCKET_TIMEOUT_S</code></td><td>3</td></tr><tr><td><code>MQTT_CMD_IGNORE_MS</code></td><td>3000（挡 retained 旧命令）</td></tr><tr><td><code>WEB_CMD_DEDUP_MS</code></td><td>3000</td></tr></tbody></table></figure>
+<hr class="divider"></section><section class="section" id="s-11"><div class="section-header"><div class="section-number">11</div><h2>附：一次完整验证</h2></div><pre><code class="language-bash"># 编译
+pio run
+
+# 烧录（串口号按实际，曾从 COM9 变为 COM13）
+pio run --target upload --upload-port COM13
+
+# 看启动配置
+# [Alert] 阈值：气温≥29°C 烟雾原始≥2350 TDS≥800ppm 光照&lt;5% 水位≤15%
+# [Control] TDS ≥ 800ppm → 禁止水泵启动</code></pre>
+<p>验证顺序：网页看到水位 100% → <code>pushed</code> 收到钉钉弹窗 → 加盐让 TDS 超 800 确认水泵被禁 → 遮住光敏让补光灯亮起 → 点"关闭警报"确认静音。</p>
+<div class="def-card def-card-swiss"><div class="dc-term"><span class="dc-label">术语</span>加盐触发 TDS 告警</div><div class="dc-body">200ml 水约加 0.15~0.2g 食盐即可让 TDS 超过 800ppm；测完记得用清水冲洗探针。</div></div></section>
+<div class="divider-dot">· · ·</div>
+<footer><p>归藏 Page · Built with constrained HTML</p></footer>
+
+</div>
+
+<script>
+(function(){
+  const toggle = document.getElementById('toc-toggle');
+  const panel = document.getElementById('toc-panel');
+  const toc = document.getElementById('toc');
+  const scrim = document.getElementById('toc-scrim');
+  const narrow = window.matchMedia('(max-width: 1024px)');
+  let open = false;
+  function setOpen(v) {
+    open = v;
+    toc.classList.toggle('toc-open', v);
+    document.documentElement.classList.toggle('toc-is-open', v);
+    toggle.setAttribute('aria-expanded', String(v));
+  }
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!open); });
+  if (scrim) scrim.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+  panel.addEventListener('click', (e) => {
+    // On narrow screens the drawer covers the text, so close it after jumping;
+    // on wide screens it sits beside the text and can stay open.
+    if (e.target.closest('.toc-item') && narrow.matches) setOpen(false);
+  });
+  // Scroll spy
+  const sections = document.querySelectorAll('.section[id]');
+  const links = document.querySelectorAll('.toc-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('toc-active'));
+        const active = panel.querySelector('a[href="#'+entry.target.id+'"]');
+        if (active) active.classList.add('toc-active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+})();
+</script>
+
+<div class="hf-fab">
+  <button class="hf-fab-btn" id="hf-settings-toggle" type="button" title="设置" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+  <div class="hf-dropdown" id="hf-settings-dropdown">
+    <div class="hf-dropdown-label">配色</div>
+    <div class="hf-swatches"><button type="button" class="hf-swatch active" data-theme-id="ikb" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#002FA7 50% 100%)" title="克莱因蓝 IKB" aria-label="克莱因蓝"></button><button type="button" class="hf-swatch" data-theme-id="lemon" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#FFD500 50% 100%)" title="柠檬黄 Lemon" aria-label="柠檬黄"></button><button type="button" class="hf-swatch" data-theme-id="lemon-green" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#C5E803 50% 100%)" title="柠檬绿 Lemon Green" aria-label="柠檬绿"></button><button type="button" class="hf-swatch" data-theme-id="safety-orange" data-scheme="light" style="background:linear-gradient(135deg,#fafaf8 0 50%,#FF6B35 50% 100%)" title="安全橙 Safety Orange" aria-label="安全橙"></button></div>
+    <div class="hf-dropdown-divider"></div>
+    <div class="hf-dropdown-label">字体</div>
+    <div class="hf-font-options"><button type="button" class="hf-font-option active" data-vars="--font-sans --font-display" data-family="'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap"><span class="font-preview" style="font-family:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Inter</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&amp;display=swap"><span class="font-preview" style="font-family:'DM Sans','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">DM Sans</span></button><button type="button" class="hf-font-option" data-vars="--font-sans --font-display" data-family="'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" data-href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><span class="font-preview" style="font-family:'Space Grotesk','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">黑体 Aa</span><span class="font-name">Space Grotesk</span></button></div>
+  </div>
+</div>
+<script>(function () {
+  'use strict';
+
+  // Theme options live in assets/themes.json; render.mjs writes the controls
+  // into the HTML statically, so this file only wires up behaviour.
+  const style = document.documentElement.dataset.hfStyle || 'swiss';
+  const $ = (id) => document.getElementById(id);
+  // Per page: a reader's choice on one page (or a brand page's palette) doesn't leak into other pages
+  const STORE = 'hf-page-prefs:' + style + ':' + location.pathname;
+
+  // ── Helpers ──
+  function closeAllDropdowns() {
+    document.querySelectorAll('.hf-dropdown.open').forEach(d => d.classList.remove('open'));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.hf-dropdown') && !e.target.closest('.hf-fab-btn')) {
+      closeAllDropdowns();
+    }
+  });
+
+  // PDF / long-image export is no longer in the page: the model runs scripts/export.mjs.
+
+  document.getElementById('hf-settings-toggle').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dd = document.getElementById('hf-settings-dropdown');
+    const wasOpen = dd.classList.contains('open');
+    closeAllDropdowns();
+    if (!wasOpen) dd.classList.add('open');
+  });
+
+  // ── Theme switching ──
+  // Every palette is a [data-theme] block in the inlined design-system CSS; a swatch only
+  // switches <html data-theme>. Text, rule and accent-text colours come with the theme,
+  // contrast-checked, so nothing is set inline.
+  function applyTheme(sw) {
+    document.querySelectorAll('.hf-swatch').forEach(s => s.classList.toggle('active', s === sw));
+    const root = document.documentElement;
+    root.dataset.theme = sw.dataset.themeId;
+    root.dataset.scheme = sw.dataset.scheme || 'light';
+    root.style.colorScheme = root.dataset.scheme;
+  }
+  // ── Font switching ──
+  // An option swaps the Latin face of the body stack (the CJK face stays); its stylesheet
+  // is loaded on first use.
+  function applyFont(opt) {
+    document.querySelectorAll('.hf-font-option').forEach(o => o.classList.toggle('active', o === opt));
+    (opt.dataset.vars || '--font-sans').split(' ').forEach(v => document.documentElement.style.setProperty(v, opt.dataset.family));
+    const href = opt.dataset.href;
+    if (href && !document.querySelector(`link[data-hf-font="${href}"]`)) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.dataset.hfFont = href;
+      link.href = href;
+      document.head.appendChild(link);
+    }
+  }
+  function save() {
+    try {
+      const sw = document.querySelector('.hf-swatch.active');
+      const fo = document.querySelector('.hf-font-option.active');
+      localStorage.setItem(STORE, JSON.stringify({ theme: sw && sw.dataset.themeId, font: fo && fo.dataset.family }));
+    } catch (e) {}
+  }
+  document.querySelectorAll('.hf-swatch').forEach(sw => sw.addEventListener('click', (e) => { e.stopPropagation(); applyTheme(sw); save(); }));
+  document.querySelectorAll('.hf-font-option').forEach(opt => opt.addEventListener('click', (e) => { e.stopPropagation(); applyFont(opt); save(); }));
+  try {
+    const prefs = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (prefs) {
+      const sw = [...document.querySelectorAll('.hf-swatch')].find(s => s.dataset.themeId === prefs.theme);
+      if (sw && !sw.classList.contains('active')) applyTheme(sw);
+      const fo = [...document.querySelectorAll('.hf-font-option')].find(o => o.dataset.family === prefs.font);
+      if (fo && !fo.classList.contains('active')) applyFont(fo);
+    }
+  } catch (e) {}
+
+  // ── Make lazy images print/export-safe ──
+  // loading="lazy" images below the fold are blank in PDF/long-image exports.
+  function eagerImages() { document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }); }
+  window.addEventListener('beforeprint', eagerImages);
+  if (document.readyState === 'complete') setTimeout(eagerImages, 800);
+  else window.addEventListener('load', () => setTimeout(eagerImages, 800));
+
+  // ── Editable text ──
+  const editableSelectors = [
+    '.hero h1',
+    '.hero-subtitle',
+    '.hero-cover h1',
+    '.hero-cover .hero-subtitle',
+    '.section h2',
+    '.section h3',
+    '.section p',
+    '.section li',
+    '.pullquote p',
+    '.pullquote-swiss .pq-content p',
+    '.highlight-card p',
+    '.highlight-swiss .hl-body p',
+    '.def-card-body',
+    '.def-card-swiss .dc-body',
+    '.process-title',
+    '.process-desc',
+    '.aside-content p',
+    '.summary-item-title',
+    '.summary-item-desc',
+    'blockquote p',
+    'td',
+  ];
+  editableSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

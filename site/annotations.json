@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "智能大棚监控系统",
+    "author": "YG",
+    "date": "2026.11.07",
+    "reading_time": "约 12 分钟",
+    "tags": ["ESP32", "PlatformIO", "IoT", "项目备忘"],
+    "subtitle": "从智能门锁改造而来 · 接线 / 标定 / 告警联动 / 钉钉排查 完整备忘",
+    "hero_image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&h=600&fit=crop",
+    "lang": null
+  },
+  "upgrades": [
+    { "type": "highlight", "line": 36, "label": "分层原则" },
+
+    { "type": "embed", "line": 16, "label": "系统分层", "svg": "<svg viewBox='0 0 680 290' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='16' width='640' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='39' font-size='15' font-weight='700' fill='currentColor'>传感器层  sensor.cpp</text><text x='36' y='59' font-size='12' fill='currentColor'>DHT11 · 光敏 · 水位 · TDS/EC · pH(未接) → GreenhouseData（三态 status）</text><rect x='20' y='80' width='310' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='103' font-size='14' font-weight='700' fill='currentColor'>控制层  control.cpp</text><text x='36' y='123' font-size='12' fill='currentColor'>TDS 过高 / 水位过低 → 禁泵</text><rect x='350' y='80' width='310' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='366' y='103' font-size='14' font-weight='700' fill='currentColor'>执行器层  actuator.cpp</text><text x='366' y='123' font-size='12' fill='currentColor'>水泵 5 分钟硬上限 · 继电器 LOW 吸合</text><rect x='20' y='144' width='640' height='54' rx='4' fill='var(--paper-2)' stroke='var(--line)'/><text x='36' y='167' font-size='15' font-weight='700' fill='currentColor'>输出层</text><text x='36' y='187' font-size='12' fill='currentColor'>补光灯 grow_light · 告警 alert · 网页 web_server · MQTT net_report · 蜂鸣器</text><line x1='340' y1='70' x2='340' y2='80' stroke='var(--accent)' stroke-width='2'/><line x1='340' y1='134' x2='340' y2='144' stroke='var(--accent)' stroke-width='2'/><text x='340' y='230' text-anchor='middle' font-size='13' style='fill:var(--accent)'>control 只决定「该不该」· actuator 掌控所有 GPIO</text><text x='340' y='252' text-anchor='middle' font-size='11' fill='currentColor'>策略写得再离谱，水泵也会被硬上限切断</text></svg>", "caption": "四层架构：策略与安全限制解耦，硬件写入永远在 actuator 兜底" },
+
+    { "type": "def-card", "lines": [84] },
+
+    { "type": "aside", "line": 75, "title": "GPIO27 已弃用", "text": "过热事故后该脚输出低电平却带不动光耦。水泵继电器已移至 GPIO23，接线时别再照旧文档接 27。" },
+
+    { "type": "gallery", "lines": [88, 89, 90, 91, 92], "items": [
+      { "title": "DHT11", "desc": "VCC→3V3 · DATA→GPIO19 串 4.7kΩ 上拉 · GND→GND" },
+      { "title": "光敏电阻", "desc": "VCC→3V3 直连排针 · AO→GPIO36 · GND→GND" },
+      { "title": "TDS 模块", "desc": "VCC→5V（公式按 5V 标定）· AO→GPIO39 · 拔掉保护套" },
+      { "title": "水泵 / 风扇继电器", "desc": "IN→GPIO23 / 26 · COM→5V 轨 · NO→负载正极 · 跳线 H 端" },
+      { "title": "WS2812 补光灯", "desc": "VCC→5V · DIN→GPIO25 · 8 颗 / 亮度 40" }
+    ]},
+
+    { "type": "process", "lines": [168, 169, 170], "items": [
+      { "title": "TDS 过高", "desc": "一律禁止启动水泵，强制停止正在运行的泵。水质问题浇了反而伤植物。" },
+      { "title": "水位过低", "desc": "禁止启动、强制停泵，防止空转烧泵。数据不可用时放行。" },
+      { "title": "actuator 兜底", "desc": "水泵单次连续运行 5 分钟硬上限，与策略无关。" }
+    ]},
+
+    { "type": "checklist", "lines": [248, 249, 250, 251, 252] },
+
+    { "type": "summary-card", "line": 256, "label": "踩坑速查", "items": [
+      { "title": "继电器关不掉", "desc": "5V 光耦回路，3.3V 仍点亮；统一 H 跳线、LOW 吸合" },
+      { "title": "水泵自己启动", "desc": "网页每 30s 重发 pump on；幂等 + 上限 5min + 3s 去重" },
+      { "title": "点了没反应", "desc": "幂等短路跳过硬件写入；改为无条件先写硬件" },
+      { "title": "首次告警静默", "desc": "节流计时初值 0；改 0x80000000UL" },
+      { "title": "水位读不到", "desc": "未标定 + 方向反；实测干 0 / 湿 1355" },
+      { "title": "钉钉只弹一条", "desc": "HTTP 200 藏 errcode；内容去重；加唯一后缀" },
+      { "title": "30s 就被强关", "desc": "上限太短调试误判；放宽到 5 分钟" },
+      { "title": "GPIO27 不吸合", "desc": "驱动能力受损；移泵到 GPIO23" }
+    ]},
+
+    { "type": "pullquote", "line": 269, "accent": "静态审查发现不了" }
+  ]
+}
